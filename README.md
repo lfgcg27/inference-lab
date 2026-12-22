@@ -1,5 +1,7 @@
 # Inference Lab
 
+[Abrir la demo](https://lfgcg27.github.io/lab/) · [Recorrido en 90 segundos](https://lfgcg27.github.io/lab/index.html#ejemplo) · [Portfolio](https://lfgcg27.github.io/)
+
 ## Evaluación reproducible de respuestas de IA
 
 **Para empezar**, abre `index.html` desde la carpeta que has descargado y descomprimido. En «Crear mi estudio», elige dos configuraciones guardadas y pulsa «Generar informe». La demo funciona en el navegador sin cuentas ni pagos.
