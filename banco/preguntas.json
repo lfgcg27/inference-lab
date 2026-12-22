@@ -1,0 +1,44 @@
+{
+  "razonamiento": {
+    "R11": "Se marcan exactamente 4 de 11 posiciones numeradas. Dos posiciones consecutivas no pueden estar marcadas. Las posiciones se disponen en una fila. ¿Cuántas selecciones hay, distinguiendo siempre las etiquetas?",
+    "R12": "Elige un subconjunto de lotes A a F para maximizar el valor. Cada lote se usa como máximo una vez. Pares (peso, valor) en orden A,B,C,D,E,F: (2,8),(3,12),(4,15),(5,23),(6,26),(7,32). D requiere A. B y F son incompatibles. Peso total máximo 12. Devuelve el valor máximo.",
+    "R13": "Un entero positivo deja resto 3 al dividirlo entre 7, resto 4 entre 9 y resto 2 entre 5. ¿Cuál es el menor número que cumple las tres condiciones?",
+    "R14": "Se ordenan todas las letras de AABBCCD. Las copias de una letra son indistinguibles. Las dos A deben quedar separadas por exactamente dos posiciones intermedias. Las B no pueden quedar juntas. ¿Cuántas cadenas hay?",
+    "R15": "Reparte 14 fichas idénticas entre cuatro personas distintas. Cada una recibe entre 1 y 6 incluidas. La primera recibe más que la segunda. ¿Cuántos repartos hay?",
+    "R16": "Se extraen 4 bolas sin reemplazo de una urna con 5 rojas, 4 azules y 3 verdes, todas numeradas y distinguibles. ¿Cuántos grupos sin ordenar tienen al menos una bola de cada color y exactamente dos rojas?",
+    "R17": "Reparte 14 fichas idénticas entre cuatro personas distintas. Cada una recibe entre 1 y 6 incluidas. La primera recibe al menos tantas como la segunda. ¿Cuántos repartos hay?",
+    "R18": "Un entero positivo deja resto 3 al dividirlo entre 7, resto 4 entre 9 y resto 2 entre 5. ¿Cuál es el segundo menor número que cumple las tres condiciones?",
+    "R19": "Se marcan exactamente 4 de 11 posiciones numeradas. Dos posiciones consecutivas no pueden estar marcadas. Las posiciones se disponen en un círculo, de modo que 11 y 1 también son consecutivas. ¿Cuántas selecciones hay, distinguiendo siempre las etiquetas?",
+    "R20": "Se extraen 4 bolas sin reemplazo de una urna con 5 rojas, 4 azules y 3 verdes, todas numeradas y distinguibles. ¿Cuántos grupos sin ordenar tienen al menos una bola de cada color y exactamente dos azules?",
+    "R21": "Se ordenan todas las letras de AABBCCD. Las copias de una letra son indistinguibles. Las dos A deben quedar separadas por exactamente dos posiciones intermedias. Las B deben quedar juntas. ¿Cuántas cadenas hay?",
+    "R22": "Elige un subconjunto de lotes A a F para maximizar el valor. Cada lote se usa como máximo una vez. Pares (peso, valor) en orden A,B,C,D,E,F: (2,8),(3,12),(4,15),(5,23),(6,26),(7,32). D requiere A. B y F son incompatibles. Peso total máximo 13. Devuelve el valor máximo."
+  },
+  "datos": {
+    "D11": "Tabla t(k,v) con (1,5),(2,8),(2,8),(4,10),(4,10). Se calcula SUM(v) OVER (ORDER BY k RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) para cada fila. Suma de los cinco resultados.",
+    "D12": "clientes(id): 1,2,3,4,5. pagos(id,estado): (1,ok),(1,ok),(2,error),(4,ok),(4,error). Número de filas de SELECT * FROM clientes c LEFT JOIN pagos p ON c.id=p.id AND p.estado='ok'.",
+    "D13": "Marcas de actividad de un usuario en minutos: 0,10,40,41,71,105,129,159,190. La primera abre sesión. Se inicia otra al pasar más de 30 minutos desde la marca anterior. ¿Cuántas sesiones hay?",
+    "D14": "Tres campañas con (visitas, conversiones): (20,8),(80,20),(100,10). Informa la tasa global de conversión en puntos básicos, con 100 puntos básicos por punto porcentual.",
+    "D15": "Existencias registradas (artículo,día,saldo) para A y B: (A,1,6),(A,3,8),(A,5,1),(B,2,15),(B,3,12),(B,6,9). Cada saldo sustituye al anterior. ¿Cuál es la suma de los saldos vigentes al cierre del día 4?",
+    "D16": "Tabla t(grupo,v) con (A,7),(A,7),(A,6),(A,5),(B,9),(B,8),(B,8),(B,6). Aplica RANK() OVER (PARTITION BY grupo ORDER BY v DESC) y suma v para las filas con rango menor o igual que dos.",
+    "D17": "Tres campañas con (visitas, conversiones): (20,8),(80,20),(100,10). Informa la tasa media de conversión dando a cada campaña el mismo peso en puntos básicos, con 100 puntos básicos por punto porcentual.",
+    "D18": "clientes(id): 1,2,3,4,5. pagos(id,estado): (1,ok),(1,ok),(2,error),(4,ok),(4,error). Número de filas de SELECT * FROM clientes c LEFT JOIN pagos p ON c.id=p.id WHERE p.estado='ok'.",
+    "D19": "Tabla t(grupo,v) con (A,7),(A,7),(A,6),(A,5),(B,9),(B,8),(B,8),(B,6). Aplica DENSE_RANK() OVER (PARTITION BY grupo ORDER BY v DESC) y suma v para las filas con rango menor o igual que dos.",
+    "D20": "Existencias registradas (artículo,día,saldo) para A y B: (A,1,6),(A,3,8),(A,5,1),(B,2,15),(B,3,12),(B,6,9). Cada saldo sustituye al anterior. ¿Cuál es la suma de los saldos vigentes al cierre del día 5?",
+    "D21": "Tabla t(k,v) con (1,5),(2,8),(2,8),(4,10),(4,10). Se calcula SUM(v) OVER (ORDER BY k ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) para cada fila. Suma de los cinco resultados.",
+    "D22": "Marcas de actividad de un usuario en minutos: 0,10,40,41,71,105,129,159,190. La primera abre sesión. Se inicia otra al pasar 30 minutos o más desde la marca anterior. ¿Cuántas sesiones hay?"
+  },
+  "python": {
+    "P11": "from itertools import groupby\ngrupos = groupby('aaabbcaaa')\n_, g = next(grupos)\nnext(grupos)\nprint(len(list(g)))",
+    "P12": "from collections import Counter\na = Counter(x=4, y=2, z=1)\nb = Counter(x=1, y=5, w=2)\na.subtract(b)\nprint(sum(a.values()))",
+    "P13": "d = {}\nbase = []\nfor i in range(5):\n    d.setdefault(i % 2, base).append(i)\nprint(sum(sum(v) for v in d.values()))",
+    "P14": "s = list(range(10))\ns[2:6] = s[7:3:-1]\nprint(sum(i*v for i, v in enumerate(s)))",
+    "P15": "a = [2,3,5]\nb = (x**2 for x in a)\na[1] = 7\na.append(4)\nprint(sum(b))",
+    "P16": "from collections import deque\nd = deque([1, 2, 3], maxlen=4)\nd.extendleft([4, 5])\nd.rotate(1)\nprint(sum(i*v for i,v in enumerate(d, 1)))",
+    "P17": "d = {}\nbase = []\nfor i in range(5):\n    d.setdefault(i % 2, base.copy()).append(i)\nprint(sum(sum(v) for v in d.values()))",
+    "P18": "from itertools import groupby\ngrupos = groupby('aaabbcaaa')\n_, g = next(grupos)\npass\nprint(len(list(g)))",
+    "P19": "a = [2,3,5]\nb = [x**2 for x in a]\na[1] = 7\na.append(4)\nprint(sum(b))",
+    "P20": "from collections import deque\nd = deque([1, 2, 3], maxlen=4)\nd.extend([4, 5])\nd.rotate(1)\nprint(sum(i*v for i,v in enumerate(d, 1)))",
+    "P21": "from collections import Counter\na = Counter(x=4, y=2, z=1)\nb = Counter(x=1, y=5, w=2)\na -= b\nprint(sum(a.values()))",
+    "P22": "s = list(range(10))\ns[2:6] = s[7:4:-1]\nprint(sum(i*v for i, v in enumerate(s)))"
+  }
+}

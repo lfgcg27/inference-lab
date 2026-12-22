@@ -1,0 +1,15 @@
+{
+  "version": "f350d1c59d883250d2a9d3a576b362f9c9c4cef343522eec6e6ad6be7cab66ae",
+  "modelo_solicitado": "gpt-6.3-astra",
+  "esfuerzo": "high",
+  "modelo_verificado": null,
+  "fecha": "2026-12-17",
+  "repeticion": 2,
+  "esfuerzo_verificado": null,
+  "canal": "Codex",
+  "rol": "default",
+  "herramientas_solicitadas": "Solo lectura del formulario",
+  "consumo": null,
+  "coste": null,
+  "latencia": null
+}

@@ -1,0 +1,74 @@
+Resuelve los 12 casos de forma independiente, sin herramientas ni búsquedas. Devuelve solo un objeto JSON con los 12 identificadores como claves únicas. Cada respuesta es un entero, texto, null o lista JSON según el enunciado. Usa números enteros sin comillas ni unidades, textos entre comillas dobles y listas con corchetes. Respeta el orden, los signos, las mayúsculas y los acentos. Sin explicaciones ni Markdown. Usa Python 3.12 y SQLite como referencia.
+
+N01
+Panel de 20 personas, diez en cada sede. Todas tienen una medida binaria antes y otra después. Antes hubo 7 y 4 positivos en las sedes 1 y 2, respectivamente. Al desaparecer identificadores, solo consta que después hubo 12 positivos en total y que el número de positivos de la sede 1 superó estrictamente al de la 2. Una revisión independiente certifica que en la sede 2 al menos dos pasaron de positivo a negativo y que en la sede 1 como máximo dos pasaron de negativo a positivo. El número total de cambios de signo en la sede 2 superó al de la sede 1 por al menos 3. Responde [mínimo total de cambios, máximo total de cambios, número de pares distintos (cambios sede 1,cambios sede 2) compatibles].
+
+N02
+Tres servicios A,B,C deben quedar cubiertos. Contrata hoy cualquier subconjunto de proveedores 1..6. Cubren respectivamente AB, AC, BC, A, B, C y cuestan 6,6,5,2,3,2. Mañana se sabrá qué pareja de proveedores está caída: 12, 35, 46 o 23. Después podrás añadir como máximo un proveedor disponible no contratado pagando su precio más 3. No hay reembolsos. Minimiza el peor coste total garantizando cobertura en todos los escenarios. Devuelve [peor coste óptimo, primera contratación inicial óptima, número de contrataciones iniciales óptimas, coste óptimo si no se permite añadir proveedores]. Equipos como dígitos juntos en orden creciente y desempate lexicográfico.
+
+N03
+Se activan exactamente tres rutas distintas de A a F. Ocho informes: 1 A activa implica B activa. 2 Exactamente una de B y C activa. 3 D y E tienen el mismo estado. 4 F inactiva. 5 C activa implica E activa. 6 A y D no pueden estar ambas activas. 7 Al menos una de A y F activa. 8 B activa implica D activa. Descarta el mínimo número de informes para recuperar consistencia sin relajar las tres activaciones. Devuelve [mínimo, número de conjuntos de descartes mínimos, primer conjunto de descartes como texto de dígitos crecientes, las rutas activas en al menos una solución de ese primer conjunto como unión de letras ordenadas sin separadores]. Usa orden lexicográfico.
+
+N04
+Python 3.12. Una caché admite dos claves. Letras minúsculas son lecturas, mayúsculas escrituras. Una lectura fallida no inserta. Los bits r,w controlan si un acierto mueve la clave al final. Tras el prefijo fijo ABACaA, busca un sufijo que haga distintas las cuatro trazas completas para (r,w) en {0,1}². Devuelve solo el sufijo más corto, desempate según ABCabc. En la cadena completa se prohíben dos operaciones idénticas consecutivas.
+def f(s,r,w):
+    d={}; t=''
+    for c in s:
+        k=c.lower(); h=k in d
+        if c.islower(): t+=str(int(h))
+        if h and (r if c.islower() else w): del d[k]; d[k]=0
+        if not h and c.isupper():
+            if len(d)==2: del d[next(iter(d))]
+            d[k]=0
+    return t
+
+N05
+Hay cinco máquinas A..E. Fallan exactamente dos. Cada prueba 1..7 señala si al menos una de las averiadas pertenece a su grupo. Grupos en orden AB, BC, CD, DE, AE, AC, BD. Antes de probar nada sabes que la prueba 6 dará sí y la 2 dará no, o bien la 6 dará no y la 2 dará sí. Elige un conjunto fijo de pruebas que distinga todas las parejas aún posibles, incluso si se pierde el resultado de una cualquiera de las pruebas elegidas. No se repiten pruebas y se conoce qué resultado se perdió. Devuelve [número de parejas aún posibles, tamaño mínimo del conjunto, primer conjunto mínimo como texto de dígitos crecientes, número de conjuntos mínimos]. Si es imposible usa [número de parejas,0,"",0].
+
+N06
+Saldo inicial 12. Dos productores emiten en orden A,B,C y D,E,F respectivamente. Ambos órdenes se conservan al intercalar los seis mensajes. Contenido (clave, cargo) A(x,7), B(y,4), C(z,3), D(y,2), E(x,5), F(z,1). Cada cargo se acepta si hay saldo y su clave no fue aceptada antes. Solo una aceptación consume saldo y bloquea la clave. Tras los seis mensajes quedan 0. Devuelve [número de intercalaciones posibles con ese saldo, cantidad de conjuntos distintos de mensajes aceptados, letras de mensajes que se aceptaron siempre, primer orden compatible]. Usa letras juntas, intersección ordenada o texto vacío, y orden alfabético.
+
+N07
+Python 3.12. Para cada modo 'x','s','c' ejecuta prueba(m). Devuelve la lista de sus tres str en ese orden.
+def prueba(m):
+    t=[]
+    def hijo():
+        try:
+            try: v=yield 'a'
+            except ValueError: v=yield 'b'
+            return v or 'z'
+        finally: t.append('f')
+    def padre():
+        try:
+            v=yield from hijo()
+            t.append(v)
+            yield 'p'
+        finally: t.append('g')
+    p=padre(); t.append(next(p))
+    if m!='s': t.append(p.throw(ValueError()))
+    if m=='c': p.close()
+    else:
+        t.append(p.send('' if m=='x' else 'k'))
+        t.append(next(p,'d'))
+    return ''.join(t)
+
+N08
+SQLite. r(x), s(x) son bolsas con x en {NULL,0,1}. Se quiere el conjunto de valores con más copias en r que en s, contando NULL como un valor. Consultas candidatas, todas con SELECT DISTINCT r.x FROM r WHERE P. Sea F(u,op)= (SELECT COUNT(*) FROM u AS z WHERE z.x op r.x). A usa P: F(r,IS)>F(s,IS). B usa F(r,=)>F(s,=). C usa F(r,IS)>F(s,=). D usa NOT EXISTS(SELECT 1 FROM s WHERE s.x IS r.x). Busca una sola instancia en que fallen simultáneamente todas las candidatas que puedan fallar. Minimiza filas totales y después lexicográficamente el vector de seis multiplicidades [rNULL,r0,r1,sNULL,s0,s1]. Responde una lista plana que empiece con las letras de las consultas siempre correctas en una sola cadena alfabética y continúe con las seis multiplicidades. Si esa instancia es imposible, responde solo la cadena de letras.
+
+N09
+Cinco lotes A a E de 12, 9, 8, 6, 5 unidades. Cada lote se asigna entero a una de tres sedes X,Y,Z. Las tres reciben al menos un lote. C no va a Z, A no va a Y y B y D van a sedes distintas. Un único total publicado entre X=11, Y=14, Z=12 es erróneo. Devuelve [número de asignaciones posibles, letras de las sedes cuyo total podría ser erróneo en orden alfabético sin separadores, menor total real posible de Y, primera asignación lexicográfica en texto de cinco letras por orden de lote].
+
+N10
+Python 3.12, módulo re. Cinco validadores devuelven bool del Match obtenido:
+A re.fullmatch('a+',s)
+B re.match('a+$',s)
+C re.search('^a+$',s,re.M)
+D re.search('a+$',s)
+E re.match('a+$',s,re.M)
+El catálogo, numerado desde 0, contiene estos literales Python en orden: 'a', 'aa\n', 'x\naa', 'aa\nx', 'xaa\n', '\naa\nx', 'x\na\n', 'ba', 'a\n\n', ''. En el catálogo \n representa un salto de línea. Devuelve la lista creciente de índices de la suite más corta tal que los cinco validadores tengan firmas booleanas diferentes entre sí. Desempata por orden lexicográfico.
+
+N11
+SQLite. Eventos e(id,k,t): (1,0,3),(2,0,5),(3,NULL,4),(4,1,2),(5,0,1),(6,NULL,6). Reglas r(i,k,t,v): (1,0,1,4),(2,0,3,7),(3,0,3,NULL),(4,NULL,2,8),(5,NULL,4,NULL),(6,NULL,4,3),(7,1,3,9),(8,0,5,-2). Cada evento toma la primera regla con r.k IS e.k y r.t<=e.t ordenada por r.t DESC,i DESC; si falta regla o su v es NULL aporta 0, si no aporta id*v. Calcula la suma de aportes bajo cuatro versiones independientes: original; sustituir IS por =; excluir r.v IS NULL antes de ordenar; sustituir <= por < y desempatar por i ASC. Responde las cuatro sumas como lista en ese orden.
+
+N12
+Un proyecto exige completar A..F. A y B arrancan sin requisitos. C requiere A, D requiere A y B, E requiere B y F requiere C,D,E. Personal ilimitado. Duraciones de A..F en días 4,5,6,4,5,2. Se puede reducir cada duración en hasta 2 días enteros pagando por día 3,2,1,4,2,6 respectivamente. Antes de empezar elige las reducciones. Después, exactamente una tarea entre A..E sufrirá un día extra. Garantiza terminar en 10 días como máximo al menor coste. Devuelve [coste, primer plan óptimo como seis dígitos de reducción A..F en orden, número de planes óptimos, coste mínimo si no hubiera retraso]. Desempata lexicográficamente.

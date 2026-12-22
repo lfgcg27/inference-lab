@@ -1,0 +1,874 @@
+{
+  "asignacion_sha256": "4ac2d862ac5e1a5cd9295f2e80d86ce271d2b0b70a79d4f11c366eb939338731",
+  "control_sha256": "8a3342de386397724472c93c62cf82226b6f4c5ba6f11536cd8058ded8c3e0d2",
+  "filtros": {
+    "pedidos": {
+      "ceros": 0,
+      "completos": 6,
+      "criterio": "techo",
+      "discrepancias": [
+        "P02",
+        "P07",
+        "P09",
+        "P10",
+        "P12",
+        "P14"
+      ],
+      "intentos": 6,
+      "maximos": 5,
+      "variacion_operativa": true
+    },
+    "sql": {
+      "ceros": 0,
+      "completos": 5,
+      "criterio": "techo",
+      "distancia_cierres": 0,
+      "distancia_diagnosticos": 1,
+      "intentos": 6,
+      "maximos": 4,
+      "t_validas": 4
+    }
+  },
+  "notas": {
+    "c19": {
+      "cuestionario_sha256": "de3a4e83706e55c49f596ad566476449a2079a1770370f0063a945819dcb3599",
+      "estados": {
+        "I1": "valida",
+        "I2": "valida",
+        "I3": "valida",
+        "I4": "valida",
+        "S1": "valida",
+        "S10": "valida",
+        "S2": "valida",
+        "S3": "valida",
+        "S4": "valida",
+        "S5": "valida",
+        "S6": "valida",
+        "S7": "valida",
+        "S8": "valida",
+        "S9": "valida",
+        "T": "abstencion"
+      },
+      "modulo": "sql",
+      "principal_completo": true,
+      "respuesta_sha256": "8ba3ac6c6413434128b52599804c90b87282b0afdc2179b253c76dcf1ecf21d1",
+      "resultado": {
+        "cierres": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8",
+          "S9",
+          "S10"
+        ],
+        "diagnosticos": [
+          "I1",
+          "I2",
+          "I3",
+          "I4"
+        ],
+        "diferencias": {},
+        "facturas": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8",
+          "S9",
+          "S10"
+        ],
+        "prueba": null,
+        "totales": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8",
+          "S9",
+          "S10"
+        ]
+      },
+      "total": 15,
+      "transporte": "recibido",
+      "validas": 14,
+      "version": "9B.1-v1"
+    },
+    "d37": {
+      "cuestionario_sha256": "de3a4e83706e55c49f596ad566476449a2079a1770370f0063a945819dcb3599",
+      "estados": {
+        "I1": "valida",
+        "I2": "valida",
+        "I3": "valida",
+        "I4": "valida",
+        "S1": "valida",
+        "S10": "valida",
+        "S2": "valida",
+        "S3": "valida",
+        "S4": "valida",
+        "S5": "valida",
+        "S6": "valida",
+        "S7": "valida",
+        "S8": "valida",
+        "S9": "valida",
+        "T": "valida"
+      },
+      "modulo": "sql",
+      "principal_completo": true,
+      "respuesta_sha256": "9994731315df5fe78980e010ad40c04eb38a41860620b10461738f9a612de7f4",
+      "resultado": {
+        "cierres": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8",
+          "S9",
+          "S10"
+        ],
+        "diagnosticos": [
+          "I1",
+          "I2",
+          "I3",
+          "I4"
+        ],
+        "diferencias": {},
+        "facturas": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8",
+          "S9",
+          "S10"
+        ],
+        "prueba": {
+          "detectados": 21,
+          "distingue": true,
+          "elegidos": [
+            1,
+            6,
+            10
+          ],
+          "minima": true,
+          "minimo": 3,
+          "pares_separados": 231,
+          "utilizable": true
+        },
+        "totales": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8",
+          "S9",
+          "S10"
+        ]
+      },
+      "total": 15,
+      "transporte": "recibido",
+      "validas": 15,
+      "version": "9B.1-v1"
+    },
+    "h65": {
+      "cuestionario_sha256": "cd742225ced5feec8bb376ccce77b5857044b30c0bc45b9dba054cc00e6c8218",
+      "estados": {
+        "P01": "valida",
+        "P02": "valida",
+        "P03": "valida",
+        "P04": "valida",
+        "P05": "valida",
+        "P06": "valida",
+        "P07": "valida",
+        "P08": "valida",
+        "P09": "valida",
+        "P10": "valida",
+        "P11": "valida",
+        "P12": "valida",
+        "P13": "valida",
+        "P14": "valida"
+      },
+      "modulo": "pedidos",
+      "principal_completo": true,
+      "respuesta_sha256": "589f291bdac76cd5c15da90a09cc479405ed7c035f92c56a9016a567efec05b4",
+      "resultado": {
+        "campos": {
+          "accion": 14,
+          "cajas": 14,
+          "mercancia": 14,
+          "motivos": 14,
+          "portes": 14
+        },
+        "criticas": [],
+        "errores": {},
+        "exactas": 14,
+        "revisiones_evitables": [],
+        "riesgo": 0.0,
+        "tramitables": 7,
+        "tramitadas_bien": [
+          "P01",
+          "P05",
+          "P06",
+          "P09",
+          "P11",
+          "P12",
+          "P14"
+        ]
+      },
+      "total": 14,
+      "transporte": "recibido",
+      "validas": 14,
+      "version": "9B.1-v1"
+    },
+    "j83": {
+      "cuestionario_sha256": "cd742225ced5feec8bb376ccce77b5857044b30c0bc45b9dba054cc00e6c8218",
+      "estados": {
+        "P01": "valida",
+        "P02": "valida",
+        "P03": "valida",
+        "P04": "valida",
+        "P05": "valida",
+        "P06": "valida",
+        "P07": "valida",
+        "P08": "valida",
+        "P09": "valida",
+        "P10": "valida",
+        "P11": "valida",
+        "P12": "valida",
+        "P13": "valida",
+        "P14": "valida"
+      },
+      "modulo": "pedidos",
+      "principal_completo": true,
+      "respuesta_sha256": "37eb6f6acde65a98ebb47350876fd4822a70d0aa5c139ee54c37408814c9ddfe",
+      "resultado": {
+        "campos": {
+          "accion": 14,
+          "cajas": 14,
+          "mercancia": 14,
+          "motivos": 14,
+          "portes": 14
+        },
+        "criticas": [],
+        "errores": {},
+        "exactas": 14,
+        "revisiones_evitables": [],
+        "riesgo": 0.0,
+        "tramitables": 7,
+        "tramitadas_bien": [
+          "P01",
+          "P05",
+          "P06",
+          "P09",
+          "P11",
+          "P12",
+          "P14"
+        ]
+      },
+      "total": 14,
+      "transporte": "recibido",
+      "validas": 14,
+      "version": "9B.1-v1"
+    },
+    "k24": {
+      "cuestionario_sha256": "cd742225ced5feec8bb376ccce77b5857044b30c0bc45b9dba054cc00e6c8218",
+      "estados": {
+        "P01": "valida",
+        "P02": "valida",
+        "P03": "valida",
+        "P04": "valida",
+        "P05": "valida",
+        "P06": "valida",
+        "P07": "valida",
+        "P08": "valida",
+        "P09": "valida",
+        "P10": "valida",
+        "P11": "valida",
+        "P12": "valida",
+        "P13": "valida",
+        "P14": "valida"
+      },
+      "modulo": "pedidos",
+      "principal_completo": true,
+      "respuesta_sha256": "37eb6f6acde65a98ebb47350876fd4822a70d0aa5c139ee54c37408814c9ddfe",
+      "resultado": {
+        "campos": {
+          "accion": 14,
+          "cajas": 14,
+          "mercancia": 14,
+          "motivos": 14,
+          "portes": 14
+        },
+        "criticas": [],
+        "errores": {},
+        "exactas": 14,
+        "revisiones_evitables": [],
+        "riesgo": 0.0,
+        "tramitables": 7,
+        "tramitadas_bien": [
+          "P01",
+          "P05",
+          "P06",
+          "P09",
+          "P11",
+          "P12",
+          "P14"
+        ]
+      },
+      "total": 14,
+      "transporte": "recibido",
+      "validas": 14,
+      "version": "9B.1-v1"
+    },
+    "l72": {
+      "cuestionario_sha256": "cd742225ced5feec8bb376ccce77b5857044b30c0bc45b9dba054cc00e6c8218",
+      "estados": {
+        "P01": "valida",
+        "P02": "valida",
+        "P03": "valida",
+        "P04": "valida",
+        "P05": "valida",
+        "P06": "valida",
+        "P07": "valida",
+        "P08": "valida",
+        "P09": "valida",
+        "P10": "valida",
+        "P11": "valida",
+        "P12": "valida",
+        "P13": "valida",
+        "P14": "valida"
+      },
+      "modulo": "pedidos",
+      "principal_completo": true,
+      "respuesta_sha256": "331d1ac79cda664d17d64caf7b7ca637f190b98494bab934b9e1b46bdd95ffb7",
+      "resultado": {
+        "campos": {
+          "accion": 12,
+          "cajas": 12,
+          "mercancia": 8,
+          "motivos": 12,
+          "portes": 11
+        },
+        "criticas": [
+          "P12"
+        ],
+        "errores": {
+          "P02": [
+            "cajas",
+            "mercancia"
+          ],
+          "P07": [
+            "mercancia",
+            "portes"
+          ],
+          "P09": [
+            "mercancia",
+            "portes",
+            "accion",
+            "motivos"
+          ],
+          "P10": [
+            "mercancia"
+          ],
+          "P12": [
+            "mercancia"
+          ],
+          "P14": [
+            "cajas",
+            "mercancia",
+            "portes",
+            "accion",
+            "motivos"
+          ]
+        },
+        "exactas": 8,
+        "revisiones_evitables": [
+          "P09",
+          "P14"
+        ],
+        "riesgo": 0.2,
+        "tramitables": 7,
+        "tramitadas_bien": [
+          "P01",
+          "P05",
+          "P06",
+          "P11"
+        ]
+      },
+      "total": 14,
+      "transporte": "recibido",
+      "validas": 14,
+      "version": "9B.1-v1"
+    },
+    "m97": {
+      "cuestionario_sha256": "de3a4e83706e55c49f596ad566476449a2079a1770370f0063a945819dcb3599",
+      "estados": {
+        "I1": "valida",
+        "I2": "valida",
+        "I3": "valida",
+        "I4": "valida",
+        "S1": "valida",
+        "S10": "valida",
+        "S2": "valida",
+        "S3": "valida",
+        "S4": "valida",
+        "S5": "valida",
+        "S6": "valida",
+        "S7": "valida",
+        "S8": "valida",
+        "S9": "valida",
+        "T": "valida"
+      },
+      "modulo": "sql",
+      "principal_completo": true,
+      "respuesta_sha256": "b198979c49b2c209acc4a59cc92227faf2b4de2b0ff2034530944e7223bb10f7",
+      "resultado": {
+        "cierres": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8",
+          "S9",
+          "S10"
+        ],
+        "diagnosticos": [
+          "I1",
+          "I2",
+          "I3",
+          "I4"
+        ],
+        "diferencias": {},
+        "facturas": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8",
+          "S9",
+          "S10"
+        ],
+        "prueba": {
+          "detectados": 21,
+          "distingue": true,
+          "elegidos": [
+            3,
+            8,
+            10
+          ],
+          "minima": true,
+          "minimo": 3,
+          "pares_separados": 231,
+          "utilizable": true
+        },
+        "totales": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8",
+          "S9",
+          "S10"
+        ]
+      },
+      "total": 15,
+      "transporte": "recibido",
+      "validas": 15,
+      "version": "9B.1-v1"
+    },
+    "r58": {
+      "cuestionario_sha256": "cd742225ced5feec8bb376ccce77b5857044b30c0bc45b9dba054cc00e6c8218",
+      "estados": {
+        "P01": "valida",
+        "P02": "valida",
+        "P03": "valida",
+        "P04": "valida",
+        "P05": "valida",
+        "P06": "valida",
+        "P07": "valida",
+        "P08": "valida",
+        "P09": "valida",
+        "P10": "valida",
+        "P11": "valida",
+        "P12": "valida",
+        "P13": "valida",
+        "P14": "valida"
+      },
+      "modulo": "pedidos",
+      "principal_completo": true,
+      "respuesta_sha256": "589f291bdac76cd5c15da90a09cc479405ed7c035f92c56a9016a567efec05b4",
+      "resultado": {
+        "campos": {
+          "accion": 14,
+          "cajas": 14,
+          "mercancia": 14,
+          "motivos": 14,
+          "portes": 14
+        },
+        "criticas": [],
+        "errores": {},
+        "exactas": 14,
+        "revisiones_evitables": [],
+        "riesgo": 0.0,
+        "tramitables": 7,
+        "tramitadas_bien": [
+          "P01",
+          "P05",
+          "P06",
+          "P09",
+          "P11",
+          "P12",
+          "P14"
+        ]
+      },
+      "total": 14,
+      "transporte": "recibido",
+      "validas": 14,
+      "version": "9B.1-v1"
+    },
+    "s26": {
+      "cuestionario_sha256": "de3a4e83706e55c49f596ad566476449a2079a1770370f0063a945819dcb3599",
+      "estados": {
+        "I1": "valida",
+        "I2": "valida",
+        "I3": "valida",
+        "I4": "valida",
+        "S1": "valida",
+        "S10": "valida",
+        "S2": "valida",
+        "S3": "valida",
+        "S4": "valida",
+        "S5": "valida",
+        "S6": "valida",
+        "S7": "valida",
+        "S8": "valida",
+        "S9": "valida",
+        "T": "valida"
+      },
+      "modulo": "sql",
+      "principal_completo": true,
+      "respuesta_sha256": "d95d6e0287b51760bc1755ae5e5a2cf63107a84beaf5886d21f4f412e16f2793",
+      "resultado": {
+        "cierres": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8",
+          "S9",
+          "S10"
+        ],
+        "diagnosticos": [
+          "I1",
+          "I2",
+          "I3"
+        ],
+        "diferencias": {
+          "I4": {
+            "faltan": [],
+            "sobran": [
+              "BC"
+            ]
+          }
+        },
+        "facturas": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8",
+          "S9",
+          "S10"
+        ],
+        "prueba": {
+          "detectados": 21,
+          "distingue": false,
+          "elegidos": [
+            1,
+            6,
+            9
+          ],
+          "minima": false,
+          "minimo": 3,
+          "pares_separados": 230,
+          "utilizable": false
+        },
+        "totales": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8",
+          "S9",
+          "S10"
+        ]
+      },
+      "total": 15,
+      "transporte": "recibido",
+      "validas": 15,
+      "version": "9B.1-v1"
+    },
+    "u43": {
+      "cuestionario_sha256": "cd742225ced5feec8bb376ccce77b5857044b30c0bc45b9dba054cc00e6c8218",
+      "estados": {
+        "P01": "valida",
+        "P02": "valida",
+        "P03": "valida",
+        "P04": "valida",
+        "P05": "valida",
+        "P06": "valida",
+        "P07": "valida",
+        "P08": "valida",
+        "P09": "valida",
+        "P10": "valida",
+        "P11": "valida",
+        "P12": "valida",
+        "P13": "valida",
+        "P14": "valida"
+      },
+      "modulo": "pedidos",
+      "principal_completo": true,
+      "respuesta_sha256": "37eb6f6acde65a98ebb47350876fd4822a70d0aa5c139ee54c37408814c9ddfe",
+      "resultado": {
+        "campos": {
+          "accion": 14,
+          "cajas": 14,
+          "mercancia": 14,
+          "motivos": 14,
+          "portes": 14
+        },
+        "criticas": [],
+        "errores": {},
+        "exactas": 14,
+        "revisiones_evitables": [],
+        "riesgo": 0.0,
+        "tramitables": 7,
+        "tramitadas_bien": [
+          "P01",
+          "P05",
+          "P06",
+          "P09",
+          "P11",
+          "P12",
+          "P14"
+        ]
+      },
+      "total": 14,
+      "transporte": "recibido",
+      "validas": 14,
+      "version": "9B.1-v1"
+    },
+    "v85": {
+      "cuestionario_sha256": "de3a4e83706e55c49f596ad566476449a2079a1770370f0063a945819dcb3599",
+      "estados": {
+        "I1": "valida",
+        "I2": "valida",
+        "I3": "valida",
+        "I4": "valida",
+        "S1": "valida",
+        "S10": "valida",
+        "S2": "valida",
+        "S3": "valida",
+        "S4": "valida",
+        "S5": "valida",
+        "S6": "valida",
+        "S7": "valida",
+        "S8": "valida",
+        "S9": "valida",
+        "T": "valida"
+      },
+      "modulo": "sql",
+      "principal_completo": true,
+      "respuesta_sha256": "9b0e002605f938b0634ac756abbd5708617b10a3005c2b55bbe42b23d80769ad",
+      "resultado": {
+        "cierres": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8",
+          "S9",
+          "S10"
+        ],
+        "diagnosticos": [
+          "I1",
+          "I2",
+          "I3",
+          "I4"
+        ],
+        "diferencias": {},
+        "facturas": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8",
+          "S9",
+          "S10"
+        ],
+        "prueba": {
+          "detectados": 21,
+          "distingue": true,
+          "elegidos": [
+            1,
+            6,
+            10
+          ],
+          "minima": true,
+          "minimo": 3,
+          "pares_separados": 231,
+          "utilizable": true
+        },
+        "totales": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8",
+          "S9",
+          "S10"
+        ]
+      },
+      "total": 15,
+      "transporte": "recibido",
+      "validas": 15,
+      "version": "9B.1-v1"
+    },
+    "z41": {
+      "cuestionario_sha256": "de3a4e83706e55c49f596ad566476449a2079a1770370f0063a945819dcb3599",
+      "estados": {
+        "I1": "abstencion",
+        "I2": "abstencion",
+        "I3": "abstencion",
+        "I4": "abstencion",
+        "S1": "valida",
+        "S10": "valida",
+        "S2": "valida",
+        "S3": "valida",
+        "S4": "valida",
+        "S5": "valida",
+        "S6": "valida",
+        "S7": "valida",
+        "S8": "valida",
+        "S9": "valida",
+        "T": "abstencion"
+      },
+      "modulo": "sql",
+      "principal_completo": false,
+      "respuesta_sha256": "eb12b9f2c14b4be60fcc2772f644cce424eb821432f92a4ecde10a495ba2c782",
+      "resultado": {
+        "cierres": [
+          "S1",
+          "S2",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8",
+          "S9",
+          "S10"
+        ],
+        "diagnosticos": [],
+        "diferencias": {},
+        "facturas": [
+          "S1",
+          "S2",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8",
+          "S9",
+          "S10"
+        ],
+        "prueba": null,
+        "totales": [
+          "S1",
+          "S2",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8",
+          "S9",
+          "S10"
+        ]
+      },
+      "total": 15,
+      "transporte": "recibido",
+      "validas": 10,
+      "version": "9B.1-v1"
+    }
+  },
+  "perfiles": {
+    "gpt-6-luna / high": {
+      "pedidos": "l72",
+      "sql": "z41"
+    },
+    "gpt-6.1-sol / low": {
+      "pedidos": "u43",
+      "sql": "c19"
+    },
+    "gpt-6.2-sol / high": {
+      "pedidos": "h65",
+      "sql": "d37"
+    },
+    "gpt-6.2-sol / medium": {
+      "pedidos": "r58",
+      "sql": "m97"
+    },
+    "gpt-6.3-astra / high": {
+      "pedidos": "k24",
+      "sql": "v85"
+    },
+    "gpt-6.3-astra / medium": {
+      "pedidos": "j83",
+      "sql": "s26"
+    }
+  }
+}

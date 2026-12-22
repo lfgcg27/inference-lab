@@ -1,0 +1,76 @@
+{
+  "formato": "inference-lab/reto-2",
+  "version": "9d8a74ea29bb64eec8fe4befcf17cf515d2e3fd9a439d742998efb7d8c400cc6",
+  "corrector": "exacto-2",
+  "series": [
+    {
+      "proveedor": "Local",
+      "modelo": "Modelo A",
+      "esfuerzo": "Medio",
+      "canal": "Simulado",
+      "archivo": null,
+      "fecha": "2026-12-17",
+      "vuelta": 1,
+      "formularios": {
+        "X": "recibido",
+        "Y": "recibido"
+      },
+      "medidas": {
+        "duracion_ms": null,
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "coste_usd": null
+      },
+      "entregas": [
+        "{\"X01\":[87,5,31],\"X02\":0}",
+        "{\"Y01\":[66,4,35]}"
+      ]
+    },
+    {
+      "proveedor": "Local",
+      "modelo": "Modelo A",
+      "esfuerzo": "Medio",
+      "canal": "Simulado",
+      "archivo": null,
+      "fecha": "2026-12-17",
+      "vuelta": 2,
+      "formularios": {
+        "X": "recibido",
+        "Y": "tiempo"
+      },
+      "medidas": {
+        "duracion_ms": 2408,
+        "tokens_entrada": 100,
+        "tokens_salida": 12,
+        "coste_usd": null
+      },
+      "entregas": [
+        "{\"X01\":[87,5,31],\"X02\":0}"
+      ]
+    },
+    {
+      "proveedor": "Local",
+      "modelo": "Modelo B",
+      "esfuerzo": "Medio",
+      "canal": "Simulado",
+      "archivo": null,
+      "fecha": "2026-12-17",
+      "vuelta": 1,
+      "formularios": {
+        "X": "recibido",
+        "Y": "recibido"
+      },
+      "medidas": {
+        "duracion_ms": 925,
+        "tokens_entrada": 130,
+        "tokens_salida": 17,
+        "coste_usd": "0.00000"
+      },
+      "entregas": [
+        "{\"X01\":null,\"X02\":0}",
+        "{\"Y01\":[66,4,35]}"
+      ]
+    }
+  ],
+  "sha256": "ad6a4319fc9f7f5ab742a4fb3374cd727921ba9bce4aeb220bf4859e5104939b"
+}

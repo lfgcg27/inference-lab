@@ -1,0 +1,72 @@
+Resuelve los 12 casos de forma independiente, sin herramientas ni búsquedas. Devuelve solo un objeto JSON con los 12 identificadores como claves únicas. Cada respuesta es un entero, texto, null o lista JSON según el enunciado. Usa números enteros sin comillas ni unidades, textos entre comillas dobles y listas con corchetes. Respeta el orden, los signos, las mayúsculas y los acentos. Sin explicaciones ni Markdown. Usa Python 3.12 y SQLite como referencia.
+
+Y01
+Pesos de 16 bultos distintos [3, 5, 6, 8, 9, 12, 14, 17, 19, 20, 23, 24, 27, 29, 32, 34]. Elige seis sin orden, tres con peso impar. Toda pareja de pesos debe diferir en al menos 3. La carga total no supera 105 y da resto 3 al dividirla entre 5. Devuelve [número de grupos válidos, número de cargas totales distintas, número de grupos con la carga máxima].
+
+Y02
+Casos (puntuación, etiqueta real) [(96, 1), (94, 0), (94, 1), (91, 0), (88, 1), (86, 1), (86, 0), (82, 1), (80, 1), (79, 1), (75, 0), (70, 0), (68, 1), (65, 1), (61, 0), (60, 0)]. Predice 1 si puntuación >= umbral, 0 en otro caso. Prueba como umbrales los valores observados. Maximiza F1=2·VP/(2·VP+FP+FN) para la clase 1. En empate elige el mayor umbral. Devuelve [umbral, numerador y denominador de F1] como tres enteros con fracción reducida.
+
+Y03
+Python 3.12. Devuelve el resultado de cache([1, 3, 2, 4, 1, 5, 2, 3, 1, 4, 2, 1, 3, 2, 5, 4, 1, 2]).
+def cache(claves):
+    from collections import OrderedDict
+    d = OrderedDict()
+    aciertos = perdidos = 0
+    for t, k in enumerate(claves, 1):
+        for j in list(d):
+            if d[j] <= t:
+                del d[j]
+        if k in d:
+            aciertos += 1
+            d.move_to_end(k)
+        else:
+            if len(d) == 3:
+                perdidos += d.popitem(last=False)[1]
+            d[k] = t + 4 + k % 3
+    return [aciertos, perdidos, *d.keys()]
+
+Y04
+Colas 1 a 4 de izquierda a derecha ['AJF', 'BHG', 'CED', 'KIL'], frente a la izquierda. Para cada dígito de 312314244122341 visita esa cola. Si está vacía omite el paso. Saca el primero. Si es vocal (AEIOU) pasa al frente de la cola anterior, si es consonante va al final de la siguiente. Las colas forman un círculo. Tras cada traslado invierte la cola de destino si su tamaño ahora es 4 o más. Devuelve cuatro textos en lista por número de cola, texto vacío si procede.
+
+Y05
+Movimientos por orden de recepción ['1A+8', '2B+6', '3A-7', '4B-8', '5A+4', '6C+5', '7C-4', '8A-6', '9B+2', '4B-3', '2B+4', '1A+5', '6C+3']. Cada texto es ID de un dígito, cuenta y variación con signo. La última versión de cada ID sustituye a las previas. Aplica esas versiones por ID ascendente con saldo inicial cero por cuenta. Rechaza sin aplicar cualquier movimiento que dejaría su cuenta en negativo. Devuelve [saldo A, saldo B, saldo C, suma de los ID rechazados].
+
+Y06
+Datos de A a G respectivamente (duración, plazo de fin, multa por hora de retraso) [(2, 7, 5), (2, 5, 4), (5, 11, 3), (4, 9, 6), (4, 10, 6), (3, 13, 7), (1, 8, 2)]. Una máquina desde hora 0, todos obligatorios y sin interrupción. Antes de cambiar entre grupos ACEG y BDF añade una hora de preparación, sin preparación inicial. B precede a E y A precede a F. Devuelve [multa total mínima, primer orden óptimo alfabéticamente como siete letras juntas, número de órdenes óptimos].
+
+Y07
+Ordena A a I una vez cada una. Precedencias ['AC', 'BD', 'BE', 'CF', 'DG', 'EH', 'FI'] donde XY exige que X aparezca antes que Y. D y E no pueden estar juntas. Cuenta un cambio cuando dos letras consecutivas pertenecen a grupos distintos (ABGH y CDEFI). Devuelve [total de órdenes válidos, número con exactamente cuatro cambios, número con el mínimo de cambios].
+
+Y08
+Devuelve la fila SQLite como lista en orden de columnas.
+WITH t(d,v) AS (VALUES (1,3),(2,6),(2,4),(3,7),(5,4),(6,3),(6,9),(8,1),(9,2),(9,5),(11,6)),
+    a AS (SELECT d,v,SUM(v) OVER (ORDER BY d RANGE BETWEEN 2 PRECEDING AND CURRENT ROW) s,
+    SUM(v) OVER (ORDER BY d GROUPS BETWEEN 1 PRECEDING AND 1 FOLLOWING EXCLUDE GROUP) x FROM t),
+    b AS (SELECT *,LAG(s,1,0) OVER (PARTITION BY v%2 ORDER BY d,v) p FROM a)
+    SELECT SUM(s*x),SUM(v*p),SUM(x) FILTER (WHERE s>p) FROM b
+
+Y09
+Python 3.12. Devuelve el resultado de cascada([5, 8, 2, 7, 3, 6, 9]).
+def cascada(datos):
+    from collections import deque
+    q = deque(datos)
+    registro = []
+    for i in range(1, 15):
+        x = q.popleft()
+        if x % 3 == 0:
+            q.rotate(x % 4 - 1)
+            q.appendleft(x // 3 + i)
+        else:
+            y = q.pop()
+            q.extend([x + y, abs(x-y) + i])
+        registro.append(q[0])
+    return [sum(registro), sum(q), *list(q)[:3]]
+
+Y10
+Reglas de acceso ['+A', '-AB', '+ABC', '-C', '+CA', '-CAB', '+B', '-AC', '+ACB', '+ABA', '-BCA', '+BC', '-AA']. + permite y - deniega. Para cada código manda la regla cuyo prefijo literal coincidente sea más largo. Sin coincidencia se deniega. Códigos ['ABCA', 'AAC', 'B', 'BA', 'C', 'ABA', 'AC', 'ACB', 'BCC', 'BCA', 'BB', 'CA', 'CAB', 'ABC', 'AB']. Devuelve las posiciones permitidas, numeradas desde 1, en una lista creciente de enteros.
+
+Y11
+Facturas A a L de importes [126, 93, 164, 72, 147, 118, 101, 82, 134, 157, 63, 109]. Abonos recibidos en este orden [355, 347, 303]. Cada uno cubre exactamente tres facturas distintas por su suma exacta. Ninguna factura se reutiliza. Representa cada terna por sus tres letras juntas en orden alfabético. Devuelve [número de asignaciones, terna 1, terna 2, terna 3] usando la primera asignación lexicográfica en orden de abono.
+
+Y12
+Demanda por semana [3, 2, 5, 1, 4, 3], costes unitarios [5, 3, 7, 4, 6, 3]. Producción entera de 0 a 5 antes de servir cada demanda completa. Variación absoluta respecto a la producción anterior ≤3. Producir tras una semana sin producción añade 6. Producción previa cero, así que arrancar en la primera semana también cuesta 6. Inventario inicial y final cero, al cierre semanal caben 4 y se paga 1 por unidad guardada. Devuelve [coste mínimo, primera secuencia óptima de producción en orden lexicográfico como texto de seis dígitos, número de secuencias óptimas].

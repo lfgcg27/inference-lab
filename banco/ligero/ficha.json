@@ -1,0 +1,11 @@
+{
+  "fecha": "2026-12-17",
+  "perfil_solicitado": "GPT-6 Luna · high",
+  "modelo_verificado": null,
+  "cuestionario": "8a22cc8d3fb4a8c0bb6a296cd34c410ed8e8ec6ab8a18ab4b7ae3ba8e2d63091",
+  "repeticion": 1,
+  "modalidad": "Dos sesiones nuevas, una por formulario, sin herramientas de cálculo. Transcripción de valores JSON.",
+  "duracion_ms": null,
+  "coste_usd": null,
+  "tokens": null
+}

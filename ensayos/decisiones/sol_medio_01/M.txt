@@ -1,0 +1,68 @@
+Resuelve los 12 casos de forma independiente, sin herramientas ni búsquedas. Devuelve solo un objeto JSON con los 12 identificadores como claves únicas. Cada respuesta es un entero, texto, null o lista JSON según el enunciado. Usa números enteros sin comillas ni unidades, textos entre comillas dobles y listas con corchetes. Respeta el orden, los signos, las mayúsculas y los acentos. Sin explicaciones ni Markdown. Usa Python 3.12 y SQLite como referencia.
+
+M01
+Inventario inicial 0. Se aplicó una vez cada operación atómica A a F. A suma 2, B suma 3, C retira 3 solo si hay suficiente, D retira 2 solo si hay suficiente, E suma 1 solo si hay menos de 3 y F reduce el saldo a 2 si es mayor. Un retiro fallido se descarta. El registro solo garantiza las precedencias AC, BD, CE, DF, AF y BE (XY significa X antes de Y). Se observó saldo final 2. Devuelve [número de órdenes compatibles, primer orden alfabético, último orden alfabético, retiradas que SIEMPRE tuvieron éxito] usando letras juntas en cada texto y orden alfabético para la última respuesta, texto vacío si ninguna.
+
+M02
+Python 3.12. Se busca el índice del máximo más antiguo de cada ventana completa de tres dígitos. Hay cuatro versiones, con (e,t) en {0,1}². Devuelve solo el str binario de longitud mínima (desempate lexicográfico, '0'<'1') que produzca cuatro listas de salida distintas. Como invariante, ninguna racha puede superar tres dígitos.
+def f(s,e,t):
+    q=[]; r=[]
+    for i,c in enumerate(s):
+        while q and q[0] < i-2-e: q.pop(0)
+        while q and (s[q[-1]] < c or (t and s[q[-1]] == c)): q.pop()
+        q.append(i)
+        if i>=2: r.append(q[0])
+    return r
+
+M03
+En dos sedes S,T y dos brazos A,B se cuentan éxitos binarios. Cada tupla es (personas, éxitos confirmados, resultados pendientes): SA=(8,3,4), SB=(6,1,3), TA=(4,0,3), TB=(8,3,4). Los demás fracasaron. Al cerrar todos los pendientes, los cuatro grupos suman 15 éxitos. En S quedarán al menos tantos éxitos nuevos como en T, y en los dos brazos habrá el mismo número de éxitos nuevos o una diferencia de uno. Sea D la media simple de las dos diferencias intrasede de tasas finales (A menos B), con todas las personas en los denominadores. Responde [mínimo de 48D, máximo de 48D, número de valores distintos de 48D].
+
+M04
+Contrata hoy personas de 1 a 7 por costes 4,3,4,2,3,4,6 respectivamente. Sus habilidades en orden son AB, BC, AC, CD, AD, BD, ABC. Mañana faltará una de las contratadas, cualquiera. Tras conocer la baja asignas cuatro puestos simultáneos A,B,C,D a cuatro personas disponibles distintas y capacitadas. Debes poder cubrir todo ante cualquier baja. Devuelve [coste mínimo, primer equipo óptimo, número de equipos óptimos, personas presentes en todos los equipos óptimos]. Equipos e intersección como textos de dígitos crecientes, comparación lexicográfica y texto vacío si la intersección es vacía.
+
+M05
+Python 3.12, ExitStack de contextlib. Cada letra es una salida registrada, de izquierda a derecha. Indica como lista de str los resultados de ejecutar run para 'BAC','CAB','ACB','BCA' en ese orden.
+def run(s):
+    r=[]
+    def cb(c):
+        def f(t,v,b):
+            r.append(c+('0' if t is None else t.__name__[0]))
+            if c=='B' and t is not None: raise KeyError()
+            return c=='A' and t is KeyError
+        return f
+    try:
+        with ExitStack() as x:
+            for c in s[:2]: x.push(cb(c))
+            y=x.pop_all()
+            x.push(cb(s[2]))
+            with y: raise ValueError()
+    except Exception as z: r.append(type(z).__name__[0])
+    else: r.append('0')
+    return ''.join(r)
+
+M06
+Una tabla SQLite para una sola cuenta tiene filas (id,t,v), con id=1..n en orden, t en {NULL,0,1} y v en {0,1}. Cuatro métodos devuelven conjuntos de id. A: ordena por t DESC,id DESC, toma una fila y conserva su id si v=1. B: filtra v=1, ordena igual y toma una fila. C: devuelve los id con v=1 y t=(SELECT MAX(t) FROM tabla). D: devuelve los id vivos (v=1) para los que NO EXISTE otra fila con t estrictamente mayor según SQL. En SQLite NULL va al final en DESC. Busca un historial donde los cuatro conjuntos sean distintos dos a dos. Codifica (NULL,0),(NULL,1),(0,0),(0,1),(1,0),(1,1) por 0..5. Responde la cadena de códigos por id creciente, de longitud mínima y, en caso de empate, lexicográficamente menor.
+
+M07
+Un pedido está en uno de ocho estados 1..8. Pruebas binarias A,B,C,D,E,F de costes 2,1,3,2,1,2. Dan sí exactamente en los estados de estos textos, en orden: 1234,125,1367,2468,347,158. Puedes elegir cada siguiente prueba según las respuestas ya vistas. Identifica el estado exacto minimizando el coste en el peor caso. Compara con elegir de antemano un conjunto fijo y ejecutarlo entero. Devuelve [coste adaptativo, todas las primeras pruebas adaptativas óptimas, coste fijo mínimo, primer conjunto fijo óptimo]. Letras juntas en orden alfabético y desempate lexicográfico para el conjunto fijo.
+
+M08
+Seis abonos de 1 a 6 pagan las facturas A a F, una a una y sin repetir. Los candidatos por abono en orden son ABC, BCD, AC, BEF, DF, AEF. Si 1 paga A, 4 no paga E. El 4 paga F si y solo si 6 no paga F. Una asignación se expresa con seis letras en orden de abono. Devuelve [número de asignaciones, consenso, primera asignación alfabética, última asignación alfabética]. En el consenso escribe la letra si es obligatoria y un guion - en cada posición indeterminada, todo sin espacios.
+
+M09
+SQLite. e(id,g,t,x) contiene (1,1,0,4),(2,1,0,NULL),(3,1,1,4),(4,1,1,-1),(5,1,3,2),(6,2,0,NULL),(7,2,2,5),(8,2,2,0),(9,2,3,-2). En una subconsulta sobre e calcula p=SUM(x) FILTER(WHERE x>0) OVER (PARTITION BY g ORDER BY t GROUPS BETWEEN 1 PRECEDING AND CURRENT ROW EXCLUDE TIES) y h=COUNT(x) OVER (PARTITION BY g ORDER BY t RANGE BETWEEN 1 PRECEDING AND CURRENT ROW EXCLUDE CURRENT ROW). La consulta exterior conserva filas con COALESCE(p,0)>h y devuelve SUM(id*h) y SUM(p) por g. Responde [primer agregado de g=1, segundo de g=1, primero de g=2, segundo de g=2].
+
+M10
+Una sala admite eventos A..H con intervalos [inicio,fin) y beneficios respectivos A(0,3,6) B(0,2,6) C(2,4,6) D(3,5,7) E(4,7,9) F(5,7,6) G(6,9,10) H(7,9,5). Elige un conjunto sin solapes antes de saber qué único evento elegido se cancelará. No podrás rellenar su hueco. Maximiza el beneficio garantizado tras la peor cancelación. A igualdad de garantía maximiza el beneficio antes de cancelar. Devuelve [garantía óptima, beneficio inicial tras desempate, primer conjunto que alcanza ambos, cantidad de conjuntos que alcanzan el criterio primario incluidos los que también ganan el desempate]. Usa letras juntas en orden alfabético y orden lexicográfico.
+
+M11
+Tres tipos de incidencias A,B,C. En cada lote hay exactamente 10, al menos 2 de cada tipo y tantas A como B o más. Elige antes de ver la mezcla uno de cuatro flujos. Sus costes por incidencia (A,B,C) y coste fijo por lote son P(1,7,5)+0, Q(4,2,6)+2, R(5,5,1)+0, S(3,4,4)+3. Para cada mezcla el arrepentimiento es el coste de tu flujo menos el del mejor para esa mezcla. Devuelve [flujo que minimiza el peor arrepentimiento, ese arrepentimiento, flujo que minimiza el peor coste, ese coste]. Desempata con la menor letra.
+
+M12
+Python 3.12. Cinco implementaciones extraen posiciones de v=[0,1,2,3]. Para cada prueba con slice s, fija (a,b,k)=s.indices(4). Las salidas son listas:
+A v[s]
+B v[a:b:k]
+C v[a:(None if b==-1 else b):k]
+D list(range(a,b,k))[::abs(k)]
+E v[(s.start or None):(s.stop or None):k]
+El catálogo numerado desde 0 es, en orden, v[::-1], v[0::-1], v[3:0:-1], v[:-9:-2], v[-9::-1], v[-9:3:-1], v[::2], v[:0:2], v[-1::-2], v[1:-8:-1]. Cada entrada especifica el slice s, sin evaluar v[s] previamente. Devuelve como lista de enteros crecientes la suite mínima que distingue por sus salidas a cada par de implementaciones. Desempata por orden lexicográfico.

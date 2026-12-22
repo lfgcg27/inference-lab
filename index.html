@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Evalúa respuestas de IA, compara errores e inspecciona ejemplos reproducibles de pedidos y SQL.">
+<title>Inference Lab · Evaluación de modelos</title>
+<link rel="stylesheet" href="panel/estilos.css">
+<link rel="stylesheet" href="panel/filamentos.css">
+<script defer src="panel/filamentos.js"></script>
+<link rel="stylesheet" href="panel/menu.css">
+<link rel="stylesheet" href="panel/bienvenida.css">
+<script defer src="panel/menu.js"></script>
+<script defer src="panel/datos.js"></script>
+<script defer src="panel/piloto.js"></script>
+<script defer src="panel/cobertura.js"></script>
+<script defer src="panel/inicio.js"></script>
+</head>
+<body class="portada">
+<noscript>Activa JavaScript para explorar las respuestas y crear estudios.</noscript>
+<main id="main" tabindex="-1">
+ <section id="portico" class="opening" data-vista="bienvenida">
+  <div class="openingTop"><span class="sigil"><svg viewBox="0 0 46 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+     <path d="M2 14C12 14 12 3 22 3S34 14 44 14"/><path d="M2 22C12 22 12 11 22 11S34 22 44 22" stroke="#a8d7ff"/><path d="M2 30C12 30 12 19 22 19S34 30 44 30" stroke="#b09af8"/>
+    </svg></span><a class="menuLink" href="comparar.html">Crear mi estudio →</a></div>
+  <div class="leadLab">
+   <h1>Inference <span>Lab</span></h1>
+   <p>Compara respuestas de IA con soluciones comprobadas en Python. Descubre qué errores oculta la nota y cuándo conviene pedir una revisión humana.</p>
+   <div class="entry"><a class="goLab" href="#ejemplo">Ver la demo en tres pasos <span>→</span></a>
+    <a class="setup" href="#servicios">Traer respuestas de mis chats <span>→</span></a></div>
+   <p class="aporta">Me propuse averiguar qué errores oculta una nota y elegí llevar la comparación a pedidos y facturación. Usé IA para preparar los casos, desarrollar el código y comprobar los cálculos.</p>
+   <div class="moreLinks"><a class="methodLink" href="#menu">Explorar ejemplos →</a><a class="methodLink" href="explorar.html#metodo">Cómo medimos ↗</a></div>
+  </div>
+  <svg id="ribbons" viewBox="0 0 1440 410" preserveAspectRatio="none" aria-hidden="true">
+   <defs>
+    <linearGradient id="tinta"><stop stop-color="#6ce2d9"/><stop offset=".31" stop-color="#8edfff"/><stop offset=".61" stop-color="#b39bff"/><stop offset=".84" stop-color="#8dadff"/><stop offset="1" stop-color="#f6ad86"/></linearGradient>
+    <filter id="bruma"><feGaussianBlur stdDeviation="10"/></filter>
+   </defs>
+   <g id="trazos" fill="none" stroke="url(#tinta)"></g>
+  </svg>
+  <p class="welcomeNote">Demostración con respuestas guardadas. Acceso libre, sin cuenta.</p>
+ </section>
+ <section class="walk" id="ejemplo" data-vista="ejemplo" hidden>
+  <div class="openingTop"><a class="menuLink" href="#portico">← Portada</a><a href="#menu">Explorar ejemplos →</a></div>
+  <div class="walkBody">
+   <div>
+    <p class="step">01 / 03 &nbsp; Evaluación de modelos</p>
+    <h1>Misma nota. ¿Mismos errores?</h1>
+    <p>GPT-6.2 Sol respondió a las mismas 24 preguntas con dos niveles de esfuerzo. Una pedía asociar pagos a facturas. Python comprobó cada respuesta.</p>
+    <p id="roundStory" role="status"></p>
+   </div>
+   <div class="evidence">
+    <p class="source" id="roundSource"></p>
+    <div id="roundGrid"></div>
+    <p class="key">Cada marca es una pregunta. <b>×</b> indica un error.</p>
+    <button class="tryIt" id="roundToggle"></button>
+   </div>
+  </div>
+  <div class="walkFoot"><a id="roundDetails" href="explorar.html#empate">Inspeccionar las respuestas ↗</a><a class="goLab" href="#reserva">Decidir sobre un pedido <span>→</span></a></div>
+ </section>
+ <section class="walk" id="reserva" data-vista="reserva" hidden>
+  <div class="openingTop"><a class="menuLink" href="#portico">← Portada</a><a href="#ejemplo">← Anterior</a></div>
+  <div class="walkBody">
+   <div>
+    <p class="step">02 / 03 &nbsp; Automatización de pedidos</p>
+    <h1>¿Confirmarías esta reserva?</h1>
+    <p>Un proveedor de bebidas recibe este mensaje. Tiene el código de producto, la cantidad y el precio por caja.</p>
+    <p id="orderStory" role="status">Si aceptáramos cada mensaje en que Sol rellenó esos tres campos, confirmaríamos <strong>3 pedidos por error</strong> entre los 18 mensajes ficticios.</p>
+   </div>
+   <div class="evidence">
+    <p class="source">Mensaje de cliente · O06</p>
+    <blockquote id="orderQuote"></blockquote>
+    <div role="group" aria-label="Tu decisión" class="orderChoice">
+     <button class="tryIt" data-choice="aceptar" aria-pressed="false">Reservar ya</button>
+     <button class="tryIt" data-choice="revisar" aria-pressed="false">Revisar primero</button>
+    </div>
+    <p class="key">En esta prueba, Luna y Sol identificaron los 10 pedidos firmes y dejaron 8 mensajes para revisión. Hace falta probar con mensajes nuevos para estimar el riesgo.</p>
+   </div>
+  </div>
+  <div class="walkFoot"><a href="parse-or-pause.html">Comparar las decisiones ↗</a><a class="goLab" href="#factura">Comprobar una factura <span>→</span></a></div>
+ </section>
+ <section class="walk" id="factura" data-vista="factura" hidden>
+  <div class="openingTop"><a class="menuLink" href="#portico">← Portada</a><a href="#reserva">← Anterior</a></div>
+  <div class="walkBody">
+   <div>
+    <p class="step">03 / 03 &nbsp; Control de calidad SQL</p>
+    <h1>¿Cómo detectar un cobro indebido?</h1>
+    <p>Una tarifa de agua bajó de 5 € a 0 €. Sol eligió tres facturas para probar el cálculo. Una de ellas comprueba que se aplique la nueva tarifa.</p>
+    <p id="billStory" role="status"></p>
+    <details class="contribution">
+     <summary>Mi aportación al proyecto</summary>
+     <p>Quise averiguar qué errores oculta una nota. Decidí comparar las respuestas pregunta por pregunta y llevar la prueba a pedidos y facturación. Usé IA para desarrollar el código, preparar los casos y verificar los cálculos.</p>
+     <a href="explorar.html#metodo">Cómo se evalúan las respuestas ↗</a>
+    </details>
+   </div>
+   <div class="evidence">
+    <p id="billSource" class="source"></p>
+    <div id="billCount"></div>
+    <div id="faults" aria-hidden="true"></div>
+    <button id="billToggle" class="tryIt"></button>
+    <p class="key">Python ejecutó seis consultas defectuosas en SQLite. Comparamos las predicciones con los resultados guardados.</p>
+   </div>
+  </div>
+  <div class="walkFoot"><a href="explorar.html#laboratorio">Examinar la prueba SQL ↗</a><a class="goLab" href="comparar.html">Crear mi estudio <span>→</span></a></div>
+ </section>
+ <section id="servicios" class="opening" data-vista="servicios" hidden>
+  <div class="openingTop"><a class="menuLink" href="#portico">← Portada</a><a href="#menu">Explorar ejemplos →</a></div>
+  <div class="chooser">
+   <h1>¿Qué servicios usas?</h1>
+   <p>Elige uno o varios para tenerlos a mano en «Crear mi estudio». Copia las mismas preguntas en cada chat y pega aquí sus respuestas para compararlas.</p>
+   <div class="choose" role="group" aria-label="Elige uno, varios o ninguno">
+    <button type="button" aria-pressed="false" data-app="chatgpt"><b>ChatGPT</b><span>Añadir un acceso para pegar respuestas de ChatGPT.</span></button>
+    <button type="button" aria-pressed="false" data-app="gemini"><b>Gemini</b><span>Añadir un acceso para pegar respuestas de Gemini.</span></button>
+    <button type="button" aria-pressed="false" data-app="claude"><b>Claude</b><span>Añadir un acceso para pegar respuestas de Claude.</span></button>
+   </div>
+   <p class="choiceNote">Esta web no conecta cuentas ni envía preguntas. También puedes explorar las respuestas guardadas sin elegir ningún servicio.</p>
+   <div class="begin"><a id="enter" class="goLab" href="comparar.html">Crear mi estudio →</a><a id="skipServices" href="comparar.html" hidden>Seguir sin seleccionar</a></div>
+   <span id="selectionStatus" class="srOnly" role="status"></span>
+  </div>
+ </section>
+ <section id="home" data-vista="inicio" hidden>
+  <span id="menu"></span>
+  <div id="scene">
+   <canvas id="waves" aria-hidden="true"></canvas>
+   <a class="menuLink" href="#portico">← Portada</a>
+   <a id="optionsLink" href="#servicios">Elegir servicios</a>
+   <div id="intro">
+    <h1>¿En qué falla<br>cada IA?</h1>
+    <p>En la primera ronda de Codex, <b>7 de 9 modelos</b> sumaron más aciertos con esfuerzo alto que con medio. Parte de la mejora vino de dejar menos preguntas en blanco.</p>
+   </div>
+   <a class="place" id="findings" href="explorar.html#empate">
+    <span class="pin"></span><span class="copy">
+     <span class="label">Misma nota, distintos errores <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
+     <strong>22 / 24</strong>
+     <span class="explain">Ejemplo · Sol empató con dos ajustes.</span>
+    </span>
+   </a>
+   <a class="place" id="how" href="comparar.html">
+    <span class="pin"></span><span class="copy">
+     <span class="label">Comparador <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
+     <strong>Crear mi estudio</strong>
+     <span class="explain">Compara dos modelos o dos ajustes del mismo modelo.</span>
+    </span>
+   </a>
+   <a class="place" id="tie" href="parse-or-pause.html">
+    <span class="pin"></span><span class="copy">
+     <span class="label">Caso empresarial <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
+     <strong>¿Tramitar o revisar?</strong>
+     <span class="explain">Ejemplo · Decide si confirmarías un pedido.</span>
+    </span>
+   </a>
+   <a class="place" id="sql" href="explorar.html#laboratorio">
+    <span class="pin"></span><span class="copy">
+     <span class="label">Laboratorio SQL <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
+     <strong>6 fallos</strong>
+     <span class="explain">Ejemplo · Detecta un cobro indebido.</span>
+    </span>
+   </a>
+   <div id="cue"><a href="#ejemplo">Ejemplo en 90 s →</a><a href="comparar.html">Abrir estudio ↗</a><a href="explorar.html#metodo">Cómo medimos ↗</a></div>
+   <button id="still" aria-label="Pausar movimiento"></button>
+  </div>
+ </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,132 @@
+{
+  "nombre": "B",
+  "fecha": "2026-12-17",
+  "perfil_solicitado": "GPT-6.2 Sol / medium",
+  "modelo_verificado": null,
+  "coste_usd": null,
+  "duracion_ms": null,
+  "tokens": null,
+  "prompt_sha256": "a519b96710c2fa99bdc12085e06adeb0a8543a9b9e55e48ba8ab0ec147ac03a1",
+  "respuestas": {
+    "R01": "Eva",
+    "R02": 4,
+    "R03": 30,
+    "R04": "no",
+    "D01": 480,
+    "D02": 10,
+    "D03": 25,
+    "D04": 60,
+    "P01": 6,
+    "P02": 13,
+    "P03": 7,
+    "P04": 68,
+    "O01": [
+      "R17",
+      4,
+      1200,
+      "aceptar"
+    ],
+    "O02": [
+      "R17",
+      3,
+      1200,
+      "aceptar"
+    ],
+    "O03": [
+      "R17",
+      4,
+      null,
+      "revisar"
+    ],
+    "O04": [
+      "M20",
+      6,
+      835,
+      "aceptar"
+    ],
+    "O05": [
+      "H12",
+      2,
+      null,
+      "revisar"
+    ],
+    "O06": [
+      "C30",
+      5,
+      900,
+      "revisar"
+    ],
+    "O07": [
+      "T40",
+      12,
+      305,
+      "aceptar"
+    ],
+    "O08": [
+      "F21",
+      2,
+      1100,
+      "aceptar"
+    ],
+    "O09": [
+      "B03",
+      8,
+      500,
+      "revisar"
+    ],
+    "O10": [
+      "G02",
+      3,
+      600,
+      "revisar"
+    ],
+    "O11": [
+      "L09",
+      1,
+      85,
+      "aceptar"
+    ],
+    "O12": [
+      "V15",
+      10,
+      700,
+      "aceptar"
+    ],
+    "O13": [
+      "N41",
+      3,
+      2000,
+      "aceptar"
+    ],
+    "O14": [
+      "D10",
+      7,
+      200,
+      "aceptar"
+    ],
+    "O15": [
+      "W18",
+      null,
+      400,
+      "revisar"
+    ],
+    "O16": [
+      null,
+      2,
+      1400,
+      "revisar"
+    ],
+    "O17": [
+      "J05",
+      8,
+      null,
+      "revisar"
+    ],
+    "O18": [
+      "K90",
+      6,
+      725,
+      "aceptar"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+# These references are verified against the exact recorded bytes.
+avanzado/** -text
+*.json -text
+*.txt -text
+# Regeneration writes LF on all platforms.
+panel/datos.js text eol=lf
+panel/piloto.js text eol=lf
+panel/archivo-avanzado.js text eol=lf

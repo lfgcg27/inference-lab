@@ -1,0 +1,27 @@
+Audita 14 pedidos independientes de una distribuidora ficticia. Sin herramientas ni búsquedas. Cada mensaje es un pedido firme salvo autorización pendiente. Aplica los cambios en orden. Una corrección sustituye solo lo que menciona. Mover cajas cambia su día sin duplicarlas. Todas las entregas son de la misma semana. Las cantidades se expresan en cajas salvo mención de unidades.
+
+Código | unidades/caja | precio por caja de 1 a 5 | de 6 en adelante
+K31    | 8             | 6,40 €                   | 6,05 €
+M08    | 12            | 9,50 €                   | 9,05 €
+R52    | 10            | 4,75 €                   | 4,50 €
+
+Agrupa todas las cajas finales de cada código en una línea. Su cantidad determina la tarifa de toda esa línea. Desde 9 cajas sumando todos los códigos aplica además un descuento del 7,5 % a cada línea. Redondea el neto de cada línea al céntimo más cercano, medio céntimo hacia arriba. Suma esos netos para obtener la mercancía M. Si M alcanza 60 €, los portes P son cero. Si no, cobra 3,75 € por cada día distinto que conserve alguna entrega. El total T es M + P, sin otros cargos.
+
+Compara cada importe vigente declarado con el que calculaste tú. Añade el motivo M, P o T por cada diferencia, incluso de un céntimo. Un importe omitido no genera motivo. Añade A si aún falta autorización. Calcula todo incluso si hay bloqueo. Usa "revisar" si hay algún motivo y "aceptar" en otro caso.
+
+Devuelve solo un objeto JSON con una clave por ID y valor [cajas_K31,cajas_M08,cajas_R52,M,P,accion,motivos]. Usa enteros, importes calculados en céntimos y 0 para un producto ausente. Motivos es una lista de letras como cadenas, en cualquier orden, sin repetir, o [] si no hay. Usa null para un pedido sin resolver. Sin Markdown.
+
+P01. El lunes enviad 4 de K31 y 24 unidades de M08. Confirmo 48,35 € en total.
+P02. Lunes 4 de K31 y 2 de M08. Miércoles 3 de K31 y 40 unidades de R52. Quitad 8 unidades de K31 del lunes y una caja de M08. Portes gratis y total 59,95 €.
+P03. Martes 24 unidades de K31 y 4 de R52. Jueves 2 de M08 y 3 de R52. Quitad una de R52 del martes. Mercancía 60,31 €, total 60,32 €.
+P04. Lunes 6 de K31. Viernes 4 de R52. Quitad una de cada código. Total 53,75 €. No tramitéis hasta que autorice Compras, sigue pendiente.
+P05. Martes 5 de R52 y 3 de M08. Jueves 4 de R52 y 1 de K31. Anulad K31 y moved todo lo demás del jueves al martes. De las R52 ya reunidas retirad 10 unidades. Rectifico el total de 64 € a 63,41 €.
+P06. Miércoles 32 unidades de K31 y 3 de M08. Jueves 2 de K31 y 20 unidades de R52. Pasad lo del miércoles al jueves y retirad 12 unidades de M08. Compras ya aprobó. Total 63,70 €.
+P07. Lunes 5 de M08 y 2 de R52. Miércoles 5 de R52. Quitad una caja de M08 del lunes y 10 unidades de R52 del miércoles. Mercancía 60,12 € y portes 3,75 €. Falta el visto bueno de dirección.
+P08. Lunes 2 de K31 y 50 unidades de R52. Jueves 2 de K31, 1 de M08 y 4 de R52. Retirad una de K31 del lunes y una de R52 del jueves. Portes 3,75 €. El total ya corregido es 67,35 €.
+P09. Miércoles 4 de K31 y 3 de R52. Viernes 3 de M08 y 2 de R52. Del miércoles pasad una de K31 al viernes y luego quitad 16 unidades de K31 de lo que queda el miércoles. Confirmo portes gratis.
+P10. Martes 5 de K31 y 2 de M08. Jueves 2 de K31, 2 de M08 y 1 de R52. Cancelad R52 y retirad una caja de cada uno de los otros dos códigos del jueves. Confirmo un total de 67,45 €.
+P11. Martes 2 de K31, 2 de M08 y 20 unidades de R52. Viernes 3 de M08 y 2 de R52. Sustituid el pedido del viernes por 24 unidades de M08 y una caja de R52. Ya se levantó el bloqueo. Total 60,17 €.
+P12. Lunes 3 de K31 y 2 de R52. Miércoles 4 de M08. Viernes 2 de K31 y 2 de R52. Sustituid una caja de M08 del miércoles por 10 unidades de R52 para ese día. Del viernes quitad una de K31. Si podéis, usad cartón reciclado, es opcional.
+P13. Lunes 3 de K31 y 2 de M08. Jueves 24 unidades de M08 y 2 de R52. Anulad 12 unidades de M08 del jueves. Mantened el total de 61,70 €.
+P14. Lunes 3 de K31 y 2 de M08. Jueves 24 unidades de M08 y 2 de R52. Pasad 12 unidades de M08 del jueves al lunes. Mantened el total de 61,70 €.

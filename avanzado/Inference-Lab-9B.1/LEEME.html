@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference Lab · Nivel avanzado 9B.1</title>
+<style>
+:root{color-scheme:dark;--fondo:#080a0e;--tinta:#f3f5fa;--gris:#bfc7d4;--linea:#2d3340;--verde:#8cead9;--azul:#9fcbff}
+*{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--tinta);font:17px/1.6 system-ui,sans-serif}
+main{width:min(920px,90%);margin:0 auto;padding:38px 0 64px}header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:.92rem;color:var(--gris)}
+h1,h2,h3{font-weight:620;line-height:1.12;text-wrap:balance}h1{font-size:clamp(2.35rem,6.6vw,4.7rem);letter-spacing:-.055em;max-width:19ch;margin:54px 0 24px}h2{font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:-.04em;margin:0 0 14px}h3{font-size:1.18rem}
+section,footer{margin-top:42px;border-top:1px solid var(--linea);padding-top:32px}
+p,li{color:var(--gris);max-width:78ch}p{margin:12px 0}strong{color:var(--tinta)}a{color:var(--azul);text-underline-offset:.22em}a:focus-visible{outline:2px solid var(--verde);outline-offset:4px}
+.intro{font-size:1.22rem;max-width:65ch}.datos,.columnas{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.columnas{grid-template-columns:1fr 1fr}.datos div{display:grid;gap:6px;color:var(--gris)}.datos b{font-size:clamp(2rem,4.5vw,3.8rem);letter-spacing:-.055em;line-height:1.12;font-weight:450}
+.verde,.datos b{color:var(--verde)}.nota,footer{font-size:.92rem;color:var(--gris)}.ejemplo{padding-left:18px;border-left:3px solid var(--verde);margin:24px 0}
+details{margin:20px auto}summary{cursor:pointer;color:var(--azul)}code{color:var(--verde);overflow-wrap:anywhere;font-size:.92em}li{margin:8px 0}
+@media(max-width:620px){.columnas{grid-template-columns:1fr;gap:4px}.datos{grid-template-columns:1fr;gap:16px}.datos div{grid-template-columns:112px auto;align-items:center}body{font-size:16px}h1{margin-top:34px}}
+@media print{ :root{color-scheme:light;--gris:#343a40;--fondo:white;--tinta:black;--verde:#136a60;--azul:#254e80}section{break-inside:avoid}body{font-size:11pt}main{padding-top:0}h1{font-size:32pt}}
+button{font:inherit;cursor:pointer;background:transparent;color:var(--gris);border:1px solid #546076;border-radius:6px;min-height:44px;padding:.45rem .8rem}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}button:hover{border-color:var(--verde);color:var(--tinta)}
+button[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:#091817;font-weight:650}
+#cierres{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin:22px 0 16px}
+#cierres button{padding:0;min-width:0;min-height:48px}
+.elegir{display:flex;flex-wrap:wrap;gap:8px;font-size:.94rem}
+.salida{margin:18px 0;border-left:3px solid var(--verde);padding:4px 0 4px 16px}
+.salida p{margin:0 0 4px}.salida b{color:var(--verde)}.alerta{color:#ffb88c}
+.columna{padding:0 16px 0 0}.columna h3{margin:0 0 8px}.importe{font-size:clamp(2rem,4vw,2.9rem);font-weight:500;letter-spacing:-.04em}
+details{border-top:1px solid var(--linea);padding-top:15px}
+@media(max-width:620px){#cierres{grid-template-columns:repeat(5,1fr)}.columna+.columna{margin-top:20px}.datos div{grid-template-columns:90px auto}}
+@media print{button[aria-pressed=true]{outline:2px solid #000}.alerta{color:#8e3020}.elegir{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>Inference Lab <span class="verde">/ 9B.1</span></strong><span>22 de diciembre de 2026 · Banco avanzado</span></header>
+<h1>Cuando el total cuadra por casualidad</h1>
+<p class="intro">Dos errores pueden compensarse y dejar el importe correcto en pantalla. El nuevo nivel pide reconstruir lo ocurrido en un pedido y localizar los defectos que alteran un informe de cobros.</p>
+<p class="nota">Informe local de diseño. Los ejemplos se han calculado con reglas y datos ficticios. El piloto con modelos sigue pendiente.</p>
+<div class="datos">
+<div><b>14</b><span>pedidos con cambios de última hora</span></div>
+<div><b>10</b><span>cierres contables para contrastar</span></div>
+<div><b>22</b><span>versiones de una consulta SQL</span></div>
+</div>
+<section>
+<h2>¿Cómo puede costar más pedir una caja menos?</h2>
+<p>Dos clientes piden nueve cajas repartidas entre lunes y jueves. Ambos esperan pagar 61,70 €. El primero cancela una caja. El segundo solo la adelanta al lunes.</p>
+<div class="columnas">
+<div class="columna"><h3>P13 · Cancela una caja</h3><span class="importe alerta">64,70 €</span>
+<p>Quedan ocho cajas. Al perder el descuento, la mercancía queda en 57,20 €. Se suman dos portes de 3,75 €.</p><strong class="alerta">Revisar el total declarado</strong></div>
+<div class="columna"><h3>P14 · Cambia la entrega</h3><span class="importe verde">61,70 €</span>
+<p>Siguen siendo nueve cajas. Se mantiene el descuento del 7,5 % y el importe neto alcanza el mínimo de 60 € para el envío gratuito.</p><strong class="verde">Tramitar el pedido</strong></div>
+</div>
+<p class="nota">Se evalúan las cantidades finales de tres productos, el importe neto, los portes, la decisión y los motivos. La mitad de los pedidos puede tramitarse.</p>
+<details><summary>Dos reglas aciertan 9 de 14. ¿Cuál supone más riesgo?</summary>
+<p><strong>Cobrar el transporte una sola vez.</strong> Esta regla equivocada produce cinco registros inexactos. En esta muestra conserva las catorce decisiones de tramitar o revisar.</p>
+<p><strong>Conceder el envío gratis según el importe anterior al descuento.</strong> También falla en cinco registros. Esta vez aprobaría indebidamente P02 y frenaría dos pedidos válidos, P05 y P06.</p>
+<p>Son simulaciones sobre cantidades bien extraídas. El informe del piloto mostrará por separado las aprobaciones críticas y las revisiones evitables.</p>
+</details>
+<a href="cuestionarios/pedidos.txt">Leer el cuestionario de pedidos</a>
+</section>
+<section>
+<h2>¿Qué cierres revelan el problema?</h2>
+<p>Un cierre muestra cuánto debe un cliente en una fecha. La consulta tiene una versión correcta, seis variantes con un fallo y quince con dos. Cada prueba compara los importes de un cierre en esas 22 versiones.</p>
+<div class="ejemplo"><strong>Prueba los cierres 9 y 10.</strong>
+<p>La consulta correcta devuelve 140 € y 95 €. Si incluimos pagos ya anulados, salen 120 € y 55 €. Si contamos una sola vez los pagos de igual importe de cada factura, salen 160 € y 135 €. Al combinar los dos fallos (AC), volvemos a 140 € y 95 €. Ignorar la fecha de los abonos (D) también pasa inadvertido en estos dos cierres.</p></div>
+<div id="laboratorio" hidden>
+<h3>Elige cierres para distinguir las 22 versiones</h3>
+<p>Activa o desactiva números. Busca el menor conjunto en el que cada versión tenga una combinación distinta de importes.</p>
+<div id="cierres" role="group" aria-label="Cierres que se van a probar">
+<button type="button" aria-label="Cierre 1" aria-pressed="false">1</button>
+<button type="button" aria-label="Cierre 2" aria-pressed="false">2</button>
+<button type="button" aria-label="Cierre 3" aria-pressed="false">3</button>
+<button type="button" aria-label="Cierre 4" aria-pressed="false">4</button>
+<button type="button" aria-label="Cierre 5" aria-pressed="false">5</button>
+<button type="button" aria-label="Cierre 6" aria-pressed="false">6</button>
+<button type="button" aria-label="Cierre 7" aria-pressed="false">7</button>
+<button type="button" aria-label="Cierre 8" aria-pressed="false">8</button>
+<button type="button" aria-label="Cierre 9" aria-pressed="false">9</button>
+<button type="button" aria-label="Cierre 10" aria-pressed="false">10</button>
+</div>
+<div class="elegir">
+<button type="button" data-ids="9,10">Dos fallos se compensan</button>
+<button type="button" data-ids="1,6,9">Detectar las 21 variantes</button>
+<button type="button" data-ids="1,6,10">Ver una solución mínima</button>
+<button type="button" data-ids="">Limpiar</button>
+</div>
+<div class="salida" role="status" aria-live="polite" aria-atomic="true">
+<p><strong id="conteo"></strong></p><p id="explicacion"></p>
+</div>
+</div>
+<noscript><p>El ejemplo interactivo requiere JavaScript local. Puedes leer los resultados y consultar los datos de control sin activarlo.</p></noscript>
+<details><summary>Cómo se comprueba la solución</summary>
+<p>De los 120 grupos posibles de tres cierres, 35 detectan las 21 versiones defectuosas. Solo cuatro permiten además identificar cuál es cuál. Ninguna pareja de cierres lo consigue. El corrector admite las cuatro soluciones y comprueba por separado los totales que predice el participante.</p>
+<p>Los totales proceden de 220 ejecuciones de consultas fijas en SQLite. Un segundo cálculo en Python los reprodujo y comprobó los 1.024 subconjuntos de cierres, incluido el vacío.</p>
+</details>
+<details><summary>Qué ocurre cuando faltan datos</summary>
+<p>En la incidencia I3, con solo dos importes observados, encajan dos explicaciones. Una combina pagos anulados con compensación entre facturas. La otra ignora pagos negativos y pierde facturas sin pagos. El diagnóstico completo tiene que reconocer las dos posibilidades.</p>
+</details>
+<a href="cuestionarios/sql.txt">Leer el cuestionario SQL</a>
+</section>
+<section>
+<h2>Qué queda por medir</h2>
+<p>El piloto básico dejó cinco perfiles en el máximo de pedidos y cinco respuestas completas con el máximo en SQL. Este banco añade decisiones relacionadas y admite diagnósticos alternativos. <strong>Su capacidad para distinguir modelos o esfuerzos sigue por comprobar.</strong></p>
+<p>Los dos textos juntos ocupan 7.220 caracteres frente a los 7.488 del básico. La dificultad de razonar y la longitud de las respuestas también influyen en el consumo. No hay una estimación verificada de tokens ni de duración.</p>
+<p>La siguiente prueba propuesta conserva las seis configuraciones del piloto en doce envíos independientes. Cada módulo debe superar sus propios criterios antes de ampliar a las 27 configuraciones.</p>
+<a href="protocolo.md">Consultar el protocolo propuesto para 9B.2</a>
+</section>
+<footer>
+<strong>Reproducción local · Python 3.12 y biblioteca estándar</strong>
+<p>Desde la carpeta del banco ejecuta <code>python -B verificar.py</code> y <code>python -B -m unittest -v test_avanzado</code>. Solo el contenido de cada cuestionario está destinado a quien realiza la prueba. Este informe contiene ejemplos resueltos.</p>
+<p><a href="control.json">Soluciones y controles</a> · <a href="corregir.py">Corrector</a> · <a href="test_avanzado.py">Verificaciones independientes</a></p>
+</footer>
+</main>
+<script id="versiones" type="application/json">{"correcta":[30,75,170,130,105,100,105,60,140,95],"A":[30,75,130,130,105,100,65,60,120,55],"B":[30,45,170,115,105,70,105,45,140,55],"C":[95,75,170,130,170,100,105,60,160,135],"D":[15,55,150,95,95,90,95,50,140,95],"E":[30,75,40,130,105,30,105,60,75,95],"F":[30,75,170,130,105,70,105,45,95,65],"AB":[30,45,130,115,105,70,65,45,120,15],"AC":[95,75,130,130,170,100,65,60,140,95],"AD":[15,55,110,95,95,90,55,50,120,55],"AE":[30,75,0,130,105,30,65,60,55,55],"AF":[30,75,90,130,105,15,25,45,75,0],"BC":[95,45,170,115,170,70,105,45,160,95],"BD":[15,25,150,80,95,60,95,35,140,55],"BE":[30,45,40,115,105,0,105,45,75,55],"BF":[30,45,170,115,105,40,105,30,95,25],"CD":[80,55,150,95,160,90,95,50,160,135],"CE":[95,75,40,130,170,30,105,60,95,135],"CF":[95,75,170,130,170,70,105,45,160,135],"DE":[15,55,40,95,95,30,95,50,75,95],"DF":[15,55,150,95,95,60,95,35,95,65],"EF":[30,75,40,130,105,0,105,45,30,65]}</script>
+<script>
+const versiones = JSON.parse(document.getElementById('versiones').textContent);
+function diagnostico(tabla, ids) {
+  const huellas = Object.entries(tabla).map(([nombre, valores]) =>
+    [nombre, ids.map(id => valores[id - 1]).join('/')]);
+  const referencia = huellas.find(([nombre]) => nombre === 'correcta')[1];
+  const ocultas = huellas.filter(([nombre, serie]) => nombre !== 'correcta' && serie === referencia);
+  const grupos = new Map();
+  for (const [nombre, serie] of huellas) {
+    if (!grupos.has(serie)) grupos.set(serie, []);
+    grupos.get(serie).push(nombre);
+  }
+  const empate = Array.from(grupos.values()).find(grupo => grupo.length > 1);
+  return {detectadas: huellas.length - 1 - ocultas.length, distintas: grupos.size,
+          grupo: empate ? new Intl.ListFormat('es').format(empate) : ''};
+}
+const botones = Array.from(document.querySelectorAll('#cierres button'));
+function elegir(ids) {
+  botones.forEach((boton, i) => boton.setAttribute('aria-pressed', String(ids.includes(i+1))));
+  const d = diagnostico(versiones, ids);
+  document.getElementById('conteo').textContent = d.detectadas + '/21 variantes detectadas · ' +
+      d.distintas + '/22 resultados distintos';
+  let texto = 'Elige al menos un cierre para empezar.';
+  if (ids.length && d.grupo) texto = 'Siguen dando los mismos importes las versiones ' + d.grupo + '.';
+  if (!d.grupo) texto = ids.length === 3 ? 'Solución mínima. Has distinguido las 22 versiones con tres cierres.' :
+      'Puedes identificar las 22 versiones. Prueba a quitar algún cierre.';
+  document.getElementById('explicacion').textContent = texto;
+}
+botones.forEach((boton, i) => boton.addEventListener('click', () => {
+  const seleccion = botones.map((b, j) => b.getAttribute('aria-pressed') === 'true' ? j+1 : 0).filter(Boolean);
+  elegir(seleccion.includes(i+1) ? seleccion.filter(x => x !== i+1) : [...seleccion, i+1]);
+}));
+document.querySelectorAll('[data-ids]').forEach(b => b.addEventListener('click', () =>
+  elegir(b.dataset.ids ? b.dataset.ids.split(',').map(Number) : [])));
+elegir([9, 10]);
+document.getElementById('laboratorio').hidden = false;
+</script>
+</body>
+</html>

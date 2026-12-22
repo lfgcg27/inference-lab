@@ -1,0 +1,56 @@
+Resuelve los 12 casos de forma independiente, sin herramientas ni búsquedas. Devuelve solo un objeto JSON con los 12 identificadores como claves únicas. Cada respuesta es un entero, texto, null o lista JSON según el enunciado. Usa números enteros sin comillas ni unidades, textos entre comillas dobles y listas con corchetes. Respeta el orden, los signos, las mayúsculas y los acentos. Sin explicaciones ni Markdown. Usa Python 3.12 y SQLite como referencia.
+
+F02_01
+SQLite. Devuelve la fila como lista en orden de columnas.
+WITH t(id,v) AS (VALUES (1,6),(2,NULL),(3,2),(4,9),(5,NULL),(6,3)), s AS (SELECT id,COALESCE(v,LAG(v,1,0) OVER (ORDER BY id)) x FROM t), r AS (SELECT id,SUM(x) OVER (ORDER BY id ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) y FROM s) SELECT SUM(y),SUM(id*y) FROM r WHERE y>=14
+
+F02_02
+Python 3.12. Devuelve en JSON el valor de f().
+def f():
+    it = iter(range(1, 12))
+    pares = zip(it, it)
+    a = next(pares)
+    b = next(it)
+    resto = [x*y for x, y in pares]
+    return [*a, b, *resto, next(it, -1)]
+
+F02_03
+De [10, 4, 13, 6, 8, 3], suma solo los pares menores que 9. Devuelve el entero como JSON.
+
+F02_04
+Informe al cierre del día 8. Aplica solo asientos conocidos hasta el 8 inclusive, en orden de fecha efectiva (primera cifra), con desempate por orden de entrada. [efectiva, conocido, movimiento]: [1,1,+A 5], [2,2,+B 7], [3,3,−6], [2,8,+C 4], [4,5,−4], [5,9,+D 8], [6,7,−2], [7,8,+E 3]. Las salidas consumen primero el lote con entrada más antigua en el orden aplicado. Devuelve solo las letras de los lotes con saldo positivo, como lista en ese orden.
+
+F02_05
+Hay dos cuadrillas idénticas. Cada tarea ocupa una sin interrupción. A,B,C,D,E,F duran 3,4,2,5,3,4 horas. C exige A; D exige A; E exige B y C; F exige C. D y F comparten además un equipo exclusivo. Todo está disponible desde la hora 0, salvo esas restricciones. Tras completar las seis tareas, ¿cuál es la mínima hora de cierre?
+
+F02_06
+En una cola se escriben ocho signos +1 y cinco signos -1 indistinguibles dentro de cada tipo. Ninguna suma prefija puede ser negativa ni mayor que 4. ¿Cuántas secuencias hay?
+
+F02_07
+SQLite. Devuelve la fila como lista en orden de columnas.
+WITH t(x) AS (VALUES (3),(NULL),(3),(0)) SELECT COUNT(*),COUNT(x),COUNT(DISTINCT x) FROM t
+
+F02_08
+Python 3.12. Devuelve en JSON el valor de f().
+def f():
+    def nuevo(n, datos=[]):
+        def aplicar(x):
+            nonlocal n
+            n += x + len(datos)
+            datos.append(n % 5)
+            return n + sum(datos)
+        return aplicar
+    a, b, c = nuevo(1), nuevo(3), nuevo(2, [])
+    return [op(i) for i, op in enumerate([a, b, a, c, b, c, a], 1)]
+
+F02_09
+En «TAPA ABATA», quita el espacio y numera las letras desde 1. Borra las A en posiciones pares y las T en posiciones impares, según esa numeración. Devuelve el texto como JSON.
+
+F02_10
+Control de lector óptico. Patrón D-J?x-2: ? se lee como 1 o 4, x como 2 o 7. La cifra de control final debe ser el resto módulo 9 de (2 × ? + 3 × x). Devuelve el código reparado, respetando los guiones y las letras.
+
+F02_11
+Un almacén debe despachar hoy al menos 40 piezas. Los únicos contenedores disponibles llevan 18, 15, 13 y 9 piezas y deben salir enteros. ¿Cuál es el menor número de piezas que puede despachar cumpliendo el pedido?
+
+F02_12
+Ocho personas 0 a 7 en círculo. Rotaciones equivalentes, reflejos distintos. 0 frente a un impar, 1 no junto a 2. El camino más corto de 3 a 5 por el círculo tiene exactamente dos pasos entre asientos contiguos. La persona 4 debe estar junto a 6 o a 7 (o ambos). ¿Cuántas disposiciones?

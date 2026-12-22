@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelos y esfuerzo · Inference Lab</title>
+<style>
+{css}
+#scene .copy strong{{font-size:clamp(34px,3vw,53px);letter-spacing:-.05em;margin:4px 0}}
+#scene .copy .label{{font-size:16px}}
+.veredicto{{display:block;font-size:14px;color:var(--tint);margin-top:4px}}
+#cue{{color:#c2d7ee;text-underline-offset:5px}}
+#metodo{{margin:0 auto;width:min(960px,90%);padding:56px 0 100px}}
+#metodo h2{{font-size:clamp(30px,4vw,48px);font-weight:500;letter-spacing:-.04em;margin:18px 0}}
+#metodo p{{max-width:76ch;color:#c7cddd;line-height:1.6}}
+#metodo table{{width:100%;margin:24px 0 12px;color:#ebeff8;background:transparent}}
+#metodo th,#metodo td{{padding:14px 10px;text-align:right;font-size:16px;color:inherit;background:transparent;border-bottom:1px solid #252837;white-space:nowrap}}
+#metodo th:first-child{{text-align:left}}
+#metodo thead th{{color:#9be6dd;font-weight:500}}
+#metodo .scroll{{overflow-x:auto}}
+@media(max-width:900px){{
+ #scene{{min-height:1200px}}
+ #scene .copy strong{{font-size:32px}}
+ #scene .copy .label,.veredicto{{font-size:14px}}
+ #intro p{{font-size:16px}}
+}}
+@media(min-width:901px) and (max-height:820px){{#scene{{min-height:740px}}}}
+</style>
+</head>
+<body>
+<main>
+<section id="home" data-vista="inicio">
+<div id="scene">
+<canvas id="waves" aria-hidden="true"></canvas>
+<div class="wordmark"><svg viewBox="0 0 46 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2 14C12 14 12 3 22 3S34 14 44 14"/><path d="M2 22C12 22 12 11 22 11S34 22 44 22" stroke="#a8d7ff"/><path d="M2 30C12 30 12 19 22 19S34 30 44 30" stroke="#b09af8"/></svg>{demo}Inference Lab</div>
+<div id="intro">
+<h1>¿Compensa subir<br>el esfuerzo?</h1>
+<p>Dos modelos, dos niveles y dos vueltas sobre las mismas 24 preguntas. Cada punto compara los <b>aciertos sobre 48 respuestas</b> en el orden indicado. Pulsa para ver qué cambió.</p>
+</div>
+{enlaces}
+<a id="cue" href="#metodo">Método, tiempo y consumo ↓</a>
+<button id="still" aria-label="Pausar movimiento"></button>
+</div>
+</section>
+<article id="metodo">
+<a href="#home">↑ Volver a los resultados</a>
+<h2>¿Se mantiene la diferencia?</h2>
+<p>Repetimos los formularios X e Y con el orden inverso de modelos y esfuerzos. Cada pregunta vale un punto si coincide con la referencia en tipo, valor y orden. Omitirla suma cero. Las solicitudes fallidas quedan sin evaluar.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Medidas de cada configuración">
+<table>
+<thead><tr><th>Configuración</th><th>Vuelta 1</th><th>Vuelta 2</th><th>Segundos</th><th>Tokens de salida</th></tr></thead>
+<tbody>{filas}</tbody>
+</table>
+</div>
+<p>Los segundos y tokens suman las dos vueltas. Medimos el tiempo de espera local. El coste en dinero y la cuota consumida se desconocen.</p>
+<p>Solo señalamos ventaja si una opción acierta más en los cuatro formularios y mantiene su ventaja en cada vuelta al retirar cualquier pareja de preguntas de la misma familia. Un empate en un formulario ya deja abierta la elección.</p>
+<p>Las 24 preguntas pertenecen a 12 familias. Las repeticiones sirven para estudiar la estabilidad. La muestra no permite clasificar los modelos en general ni asegurar que dos opciones sean equivalentes.</p>
+</article>
+</main>
+<script>
+{script}
+filamentos({{inicio:"Modelos y esfuerzo"}});
+</script>
+</body>
+</html>

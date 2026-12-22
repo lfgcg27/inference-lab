@@ -1,0 +1,18 @@
+{
+  "version": "9d8a74ea29bb64eec8fe4befcf17cf515d2e3fd9a439d742998efb7d8c400cc6",
+  "modelo_solicitado": "gpt-5.6-luna",
+  "esfuerzo": "medium",
+  "modelo_verificado": null,
+  "fecha": "2026-12-17",
+  "repeticion": 1,
+  "canal": "Codex",
+  "rol": "default",
+  "esfuerzo_verificado": null,
+  "consumo": null,
+  "coste": null,
+  "latencia": null,
+  "herramientas_solicitadas": "Solo lectura del formulario",
+  "originales": {
+    "Y.original.json": "aa40feafe632114a167171a15059403a9fc9a9efc31f0c76c8f52cba8e3dcf6d"
+  }
+}

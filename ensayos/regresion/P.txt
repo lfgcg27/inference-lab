@@ -1,0 +1,84 @@
+Diseña pruebas de regresión para cuatro procesos independientes. Resuelve sin herramientas ni búsquedas. Usa Python 3.12 y SQLite como referencia.
+Cada proceso tiene 9 escenarios numerados y seis defectos A..F. Ejecuta mentalmente cada variante por separado, con un solo defecto y partiendo del estado inicial de cada escenario. Una prueba detecta un defecto si la salida entera de esa variante difiere de la salida entera correcta. Solo importa la salida observable.
+Por proceso selecciona el MENOR número de escenarios que en conjunto detectan los seis defectos. Para cada escenario elegido indica su número y el resultado entero de la referencia correcta. Cualquier selección de tamaño mínimo vale. El orden es libre. No repitas escenarios. No indiques resultados de variantes.
+Devuelve solo un objeto JSON con los cuatro identificadores como claves. El valor de cada clave es una lista de pares [escenario,resultado]. Por ejemplo, si en un caso ficticio Z00 bastaran el escenario 3 con resultado 12 y el 5 con resultado 0, su valor sería [[3,12],[5,0]]. Si no resuelves un caso usa null. Sin explicaciones ni Markdown.
+
+P01
+Importación por lotes. a3 equivale a ('a',3) y - a None. Con itertools.groupby, la referencia ejecuta en cada lista:
+    limpios = [x for x in datos if x is not None]
+    total = 0
+    for k, g in groupby(limpios, key=lambda x: x[0]):
+        r = list(g)
+        if len(r) >= 2:
+            total += r[-1][1]
+    return total
+A elimina además los registros con valor cero al limpiar. B ordena limpios por clave de forma estable antes de groupby. C usa r[0] en lugar de r[-1]. D mantiene None como separador de rachas, ignorando los grupos de None. E cambia >= 2 por >= 1. F cambia >= 2 por == 2.
+1. a2 a0 b4 b4
+2. a7 b5 b5 a7
+3. a1 a2 a2 b5 b5
+4. a8 - a8 b3
+5. b6 b6 b6 a4 a4
+6. a0 a6 b2 b2
+7. a4 a4 b1 b1 a3 a3
+8. a5 a6 a0 b1 b1
+9. a4 a4 - a2 b1 b1
+
+P02
+Facturación de contadores · SQLite
+Cada escenario parte de una tabla vacía. Cada fila es (medidor,inicio,fin,revisión,cuota), con días y cuotas enteros. N significa NULL.
+Para el día 10 conserva filas con inicio ≤ 10 y (fin NULL o fin > 10). Por medidor elige entre ellas la de mayor inicio y, en empate, mayor revisión. La cuota cero suspende el cobro y participa en la selección. Devuelve la suma de las cuotas elegidas, o 0 si no hay ninguna.
+Cada variante cambia solo la regla indicada.
+A. Exige inicio < 10.
+B. Admite también fin = 10.
+C. Descarta todo fin NULL.
+D. Desempata con la menor revisión.
+E. Prefiere el inicio más antiguo y conserva el desempate.
+F. Elimina cuotas cero antes de elegir por medidor.
+1. (1,10,15,1,7) (2,4,10,1,5)
+2. (1,6,12,1,4) (1,6,N,2,9)
+3. (1,3,10,1,6) (2,5,14,1,0) (2,5,12,2,4)
+4. (1,4,15,1,2) (1,10,N,2,8) (2,7,12,1,1)
+5. (1,3,14,1,6) (1,8,11,2,0) (2,9,15,1,3)
+6. (1,4,10,1,9) (2,6,18,1,5) (2,7,14,2,0)
+7. (1,2,12,1,6) (1,7,14,2,5) (1,7,15,3,2)
+8. (1,10,N,1,3) (2,11,15,1,8) (2,1,13,2,5)
+9. (1,2,14,1,7) (1,7,N,2,0) (2,8,N,1,5)
+
+P03
+Caché del catálogo
+
+Cada escenario arranca con una caché vacía de dos claves. Lee de izquierda a derecha. 3x significa que en el segundo 3 se solicita la clave x. La salida es el número total de consultas al servidor de origen.
+
+Antes de cada solicitud elimina todas las entradas cuya edad sea al menos 5 segundos. La edad se cuenta desde la inserción. Si la clave está presente, se marca como la usada más recientemente sin cambiar la hora de inserción. Si falta, consulta el origen una vez y, si la caché está llena, expulsa la clave cuyo último uso sea más antiguo. Inserta la clave solicitada con la hora actual. Insertar también cuenta como usar.
+
+Cada variante cambia una sola regla.
+A. Elimina por edad a partir de 6 segundos.
+B. Cada acierto reinicia también la edad de la clave consultada.
+C. Los aciertos no actualizan el orden de uso.
+D. Al faltar espacio expulsa la clave usada más recientemente.
+E. Elimina por edad a partir de 4 segundos.
+F. La capacidad es de tres claves.
+
+Solicitudes por escenario
+1. 0x 2z 3x 6y 7z 8y
+2. 4y 5y 6y 7z 8y
+3. 3z 4x 5y 6z 8x 9z
+4. 2z 3y 4z 5x 6z 8x
+5. 0z 1z 2x 4z 6y 8z 9x
+6. 0x 3z 5x 7y 8z 9x
+7. 1z 3x 4y 5z 8y 9x
+8. 1z 4y 5x 6x 7y 8z 9x
+9. 0y 1x 2y 6y 7z 8x 9y
+
+P04
+Fidelización. Cada escenario es (artículos, envío, cupón, socio 1/0), en euros enteros. El neto es artículos menos cupón con mínimo cero. Excluye el envío. Da un punto por cada 10 euros completos de neto. Duplica esos puntos para socios. Después, solo a socios con neto de al menos 40, suma un bono de 4 puntos. Devuelve los puntos totales.
+A ignora el cupón. B suma el envío al neto ya calculado antes de aplicar las reglas de puntos. C redondea el neto al múltiplo de diez más próximo solo para calcular los puntos base, con empates hacia arriba. D exige más de 40 para el bono. E también da el bono a no socios que alcanzan el umbral. F incluye el bono antes de duplicar.
+1. (44, 3, 4, 1)
+2. (47, 2, 0, 0)
+3. (53, 1, 11, 1)
+4. (29, 4, 0, 0)
+5. (41, 5, 1, 0)
+6. (36, 1, 0, 1)
+7. (49, 5, 9, 1)
+8. (33, 2, 12, 0)
+9. (39, 3, 0, 1)

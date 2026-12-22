@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Inference Lab · Pruebas de interfaz</title>
+<h1>Pruebas locales del informe</h1>
+<p id="resultado" role="status">Comprobando…</p>
+<ol id="lista"></ol>
+<iframe hidden title="Comparador de prueba"></iframe>
+<script>
+"use strict";
+// Ejecutar sobre el servidor estático de pruebas descrito en GUIDE.md.
+const marco=document.querySelector("iframe");
+const estado=document.getElementById("resultado");
+function verificar(ok,texto){
+  if(!ok)throw new Error(texto);
+  const li=document.createElement("li");
+  li.textContent=texto;
+  document.getElementById("lista").append(li);
+}
+async function comprobar(){
+  const app=marco.contentWindow;
+  const ver=id=>app.document.getElementById(id);
+  const ir=nombre=>{app.location.hash=nombre;app.navegar()};
+  const texto=id=>ver(id).textContent;
+  const retorno=id=>[ver(id).textContent,ver(id).hash].join(" ");
+  ir("sql");ir("pedidos");ir("historial");
+  await new Promise(r=>setTimeout(r,80));
+  const enlaces=["volverComparador","volverPedidos","volverSQL","returnLog"];
+  verificar(enlaces.every(id=>retorno(id)==="← Portada "&&ver(id).pathname.endsWith("/index.html")),
+    "Sin estudio activo la flecha lleva a la portada.");
+  ir("nuevo");
+  const plantilla=app.migrar({archivo:"sol_medio"});
+  const {formato,version,corrector}=(await (await fetch("ejemplo-estudio.json")).json()).general;
+  const base={formato,version,corrector};
+  const referencias=await (await fetch("referencias.json")).json();
+  const pedidos=Object.fromEntries(Object.entries(referencias).filter(([id])=>/^O\d\d$/.test(id)));
+  async function estudio(...series){
+    const doc={...base,series};
+    return {...doc,sha256:await app.huella(doc)};
+  }
+  function fila(modelo,partes){
+    const formularios={X:"no_enviado",Y:"no_enviado"};
+    for(const k of partes)formularios[k]="recibido";
+    return {...plantilla,modelo,archivo:null,formularios,entregas:partes?["{}"]:[]};
+  }
+  const parcial=await estudio(fila("A","XY"),fila("B",""));
+  // Solo las claves identifican la parte recibida. El orden de pegado es libre.
+  const prueba=app.agregar();
+  const cajas=prueba.querySelectorAll("textarea");
+  const x='{"X01":42}',y='{"Y01":3}',xy='{"X01":42,"Y01":3}';
+  function partes(a,b){
+    cajas[0].value=a;cajas[1].value=b;
+    try{return app.recoger(prueba).formularios}
+    catch(e){return e.message}
+  }
+  for(const [a,b,motivo] of [[x,"","segunda"],["",x,"segunda"],[y,"","primera"],["",y,"primera"]]){
+    verificar(String(partes(a,b)).includes("Falta la "+motivo),"Se pide la parte que falta con "+a+" / "+b);
+  }
+  for(const [a,b] of [[x,y],[y,x],[xy,""],["",xy],["{}",y],[x,"{}"]]){
+    const f=partes(a,b);
+    verificar(f.X==="recibido"&&f.Y==="recibido","Se admiten las dos respuestas de "+a+" / "+b);
+  }
+  prueba.querySelector('[name="X"]').value="tiempo";
+  verificar(partes(y,"").X==="tiempo","Una parte con motivo de ausencia queda fuera de la nota.");
+  prueba.querySelector('[name="X"]').value="recibido";
+  const carga=prueba.querySelector(".files13");
+  const adjuntos=new DataTransfer();
+  adjuntos.items.add(new File([y],"solo-y.json",{type:"application/json"}));
+  carga.files=adjuntos.files;
+  await carga.onchange({target:carga});
+  let avisoArchivo="";
+  try{app.recoger(prueba)}catch(e){avisoArchivo=e.message}
+  verificar(avisoArchivo.includes("primera"),"Importar solo Y tampoco puede declarar X recibida.");
+  prueba.remove();app.numerar();
+  const sinEstudio=ver("formPedidos").elements.respuesta;
+  sinEstudio.value='{"O01":null}';
+  const confirmar=app.confirm;
+  let cancelado=false;
+  try{
+    app.confirm=()=>false;
+    await app.generar(parcial,true);
+  }catch(e){cancelado=e.message.includes("borrador")}
+  finally{app.confirm=confirmar}
+  verificar(cancelado&&sinEstudio.value.includes("O01"),"Cancelar la apertura protege un borrador que aún no tiene estudio.");
+  sinEstudio.value="";
+  const aviso=app.document.createElement("p");
+  aviso.id="avisoTanda";
+  aviso.dataset.estudio=parcial.sha256;
+  aviso.hidden=true;
+  ver("narrative").after(aviso);
+  await app.generar(parcial,true);
+  verificar(texto("narrative").includes("1 de 2")&&texto("tie").includes("Sin comparación"),
+    "Un intento pendiente no produce un empate.");
+  ir("diferencias");ir("inicio");
+  verificar(!aviso.hidden,"El aviso se mantiene al navegar por el mismo informe.");
+  let error=false;
+  try{await app.generar({...parcial,sha256:"incorrecto"},true)}catch{error=true}
+  verificar(error&&!aviso.hidden,"Una carga fallida no borra el aviso del documento activo.");
+  await app.generar(await estudio(fila("A","X"),fila("B","Y")),true);
+  verificar(aviso.hidden&&texto("tie").includes("Sin comparación"),
+    "Otro estudio no hereda el aviso. X e Y por separado no se comparan.");
+  await app.generar(await estudio(fila("A","XY"),fila("B","Y")),true);
+  verificar(texto("tie").includes("Sin comparación")&&texto("tie").includes("No hay preguntas contestadas"),
+    "Doce blancos puntuados en ambos no equivalen a doce respuestas compartidas.");
+  await vista("resumen");
+  verificar(texto("briefData").includes("12 de 24 evaluadas")&&texto("takeaway").includes("Sin respuestas que comparar"),
+    "El resumen distingue las preguntas puntuadas de las respuestas con contenido.");
+  await app.generar(await estudio(...["sol_medio","sol_alto","63_astra_bajo"].map(archivo=>app.migrar({archivo}))),true);
+  verificar(texto("tie").includes("14 diferencias")&&texto("tie").includes("3 opciones"),
+    "La portada distingue las diferencias del grupo.");
+  ir("diferencias");
+  verificar(texto("balancePar").includes("4 diferencias entre A y B"),"Se identifica el recuento de la pareja.");
+  const b=ver("opcionB");
+  b.value="2";b.onchange();
+  verificar(!texto("balancePar").startsWith("4 diferencias")&&texto("balancePar").includes("entre A y B"),
+    "Cambiar la pareja actualiza el recuento.");
+  ir("pedidos");
+  const form=ver("formPedidos");
+  form.elements.modelo.value="Prueba local";
+  for(const invalido of ['true','{"producto":"R17"}','["R17",4.0,1200,"aceptar"]','["R17",4e0,1200,"aceptar"]']){
+    const datos={...pedidos,O01:"SUSTITUIR"};
+    form.elements.respuesta.value=JSON.stringify(datos).replace('"SUSTITUIR"',invalido);
+    await form.onsubmit({preventDefault(){}});
+    const fila=ver("resumenPedidos").lastElementChild;
+    verificar(!texto("errorPedidos")&&fila.cells[1].textContent==="9"&&fila.cells[3].textContent==="9"&&
+      fila.cells[0].textContent.includes("1 respuesta ausente o inválida"),"Revisión individual de O01 con "+invalido);
+  }
+  for(const json of ['{"O01":true,"O01":2}','{"O19":true}','{"O01":']){
+    form.elements.respuesta.value=json;
+    await form.onsubmit({preventDefault(){}});
+    verificar(Boolean(texto("errorPedidos")),"Se rechaza el conjunto ambiguo o ilegible "+json);
+  }
+  async function esperar(condicion){
+    for(let i=0;i<100;i++){
+      if(condicion())return;
+      await new Promise(r=>setTimeout(r,25));
+    }
+    throw new Error("No se actualizó la vista esperada.");
+  }
+  async function vista(id){
+    ir(id);
+    await new Promise(r=>setTimeout(r,75));
+  }
+  await vista("resumen");
+  await esperar(()=>ver("briefData").querySelectorAll("table").length===2);
+  verificar(texto("briefData").includes("9 / 10")&&texto("briefData").includes("No se registraron"),
+    "El resumen aplica el corrector de pedidos y distingue las medidas desconocidas.");
+  const a=fila("A","XY");
+  a.medidas={duracion_ms:0,tokens_entrada:0,tokens_salida:24,coste_usd:"0.00"};
+  const medido=await estudio(a,fila("B",""));
+  await app.generar(medido,true);
+  await vista("resumen");
+  verificar(texto("briefData").includes("0 ms")&&texto("briefData").includes("0,00 USD")&&
+    texto("briefData").includes("Sin evaluar")&&texto("takeaway").includes("Sin respuestas que comparar"),
+    "Las mediciones cero son visibles y no hay ganador sin preguntas comparables.");
+  await vista("historial");
+  const ejemplo=await (await fetch("ejemplo-estudio.json")).json();
+  const anterior=ver("logEntries").children.length;
+  const transferencia=new DataTransfer();
+  for(const [doc,n] of [[ejemplo,"ejemplo"],[ejemplo,"copia"],[{...ejemplo,sha256:"corrupta"},"error"]]){
+    transferencia.items.add(new File([JSON.stringify(doc)],n+".json",{type:"application/json"}));
+  }
+  const input=ver("logFiles");
+  input.files=transferencia.files;input.dispatchEvent(new Event("change"));
+  await esperar(()=>!ver("importLog").disabled&&texto("logStatus").includes("error.json"));
+  verificar(texto("logStatus").includes("duplicado")&&ver("logEntries").children.length<=anterior+1,
+    "El historial deduplica archivos y rechaza solo la copia alterada.");
+  const item=[...ver("logEntries").children].find(x=>x.textContent.includes(ejemplo.sha256.slice(0,8)));
+  const pulsar=nombre=>[...item.querySelectorAll("button")].find(b=>b.textContent===nombre).click();
+  pulsar("Comparar con el actual");
+  await esperar(()=>texto("briefData").includes("Elegido"));
+  verificar(texto("briefData").includes("0 ms")&&texto("briefData").includes("Solo en el estudio elegido.")&&
+    ver("briefData").querySelectorAll("table").length===3,
+    "Comparar conserva el documento activo y distingue las pruebas ausentes.");
+  await vista("historial");
+  const elegido=[...ver("logEntries").children].find(x=>x.textContent.includes(ejemplo.sha256.slice(0,8)));
+  elegido.querySelector("button").click();
+  await esperar(()=>app.location.hash==="#inicio");
+  await vista("resumen");
+  verificar(ver("briefData").querySelectorAll("table").length===3&&
+    texto("briefData").includes("10 / 10")&&texto("briefData").includes("6/6")&&
+    !texto("briefData").includes("0 ms"),"Abrir recupera los tres módulos sin mezclar estudios.");
+  await vista("pedidos");await vista("sql");await vista("historial");
+  verificar(enlaces.every(id=>retorno(id)==="← Mi estudio #inicio"),
+    "Con el informe abierto se vuelve al estudio sin abandonarlo.");
+  const portada=app.document.querySelector(".studyTools .menuLink");
+  verificar(portada.pathname.endsWith("/index.html")&&!portada.hash&&portada.target==="_blank",
+    "El menú del informe abre la portada sin sustituir el estudio.");
+  await vista("resultados");
+  ver("skill").value="datos";ver("skill").onchange();
+  for(const destino of ["metodo","omisiones"]){
+    app.document.querySelector('#review a[href="#'+destino+'"]').click();
+    await esperar(()=>app.document.querySelector('section[data-vista="'+destino+'"]')?.hidden===false&&app.location.hash==="#"+destino);
+    const vuelta=app.document.querySelector('section[data-vista="'+destino+'"] .menuRow a[href="#resultados"]');
+    verificar(vuelta&&!vuelta.hidden,"Desde "+destino+" se puede regresar a Resultados.");
+    vuelta.click();
+    await esperar(()=>app.location.hash==="#resultados"&&ver("review").dataset.vista==="resultados"&&!ver("review").hidden);
+    verificar(ver("skill").value==="datos"&&ver("volverResultados").hidden,"Volver de "+destino+" mantiene el área.");
+  }
+  // El editor no sale de la página ni reinicia la selección o el historial.
+  await vista("nuevo");
+  const servicios=()=>[...ver("serviceBox").querySelectorAll("[data-id]")].map(b=>b.dataset.id).join(",");
+  const marcar=id=>ver("elegirServicios").querySelector('[value="'+id+'"]').click();
+  const editar=()=>ver("cambiarServicios").click();
+  const aplicar=()=>ver("aplicarServicios").click();
+  const entradas=ver("logEntries").children.length;
+  const url=app.location.pathname;
+  ver("addGemini").click();
+  const manual=ver("entries").lastElementChild.querySelector("textarea");
+  manual.value='{"X01":42}';
+  editar();marcar("gemini");editar();
+  verificar(!servicios()&&ver("elegirServicios").hidden,"Cancelar no cambia las preferencias.");
+  editar();marcar("gemini");marcar("claude");aplicar();
+  verificar(servicios()==="gemini,claude"&&url===app.location.pathname&&app.location.hash==="#nuevo"&&
+    manual.isConnected&&manual.value==='{"X01":42}'&&retorno("volverComparador")==="← Mi estudio #inicio",
+    "Elegir varios servicios conserva el estudio y el borrador general.");
+  editar();marcar("gemini");marcar("claude");aplicar();
+  await vista("historial");
+  verificar(!servicios()&&entradas===ver("logEntries").children.length&&texto("logEntries").includes(ejemplo.sha256.slice(0,8)),
+    "Quitar los accesos conserva el historial de la pestaña.");
+
+  const opcion=manual.closest("fieldset");
+  opcion.querySelectorAll("textarea")[1].value=y;
+  opcion.querySelector("[name=modelo]").value="Mi borrador";
+  const intacto=()=>manual.isConnected&&manual.value===x&&opcion.querySelectorAll("textarea")[1].value===y&&
+    opcion.querySelector("[name=modelo]").value==="Mi borrador";
+  let avisos=0;
+  try{
+    app.confirm=()=>{avisos++;return false};
+    const otra=[...ver("logEntries").children].find(e=>e.textContent.includes(medido.sha256.slice(0,8)));
+    otra.querySelector("button").click();
+    await esperar(()=>texto("logStatus").includes("borrador"));
+    verificar(avisos===1&&intacto(),"Cancelar desde Historial conserva las dos respuestas y el modelo.");
+    await vista("nuevo");
+    const archivo=new File([JSON.stringify(medido)],"medido.json",{type:"application/json"});
+    const cargar=()=>ver("studyFile").onchange({target:{files:[archivo]}});
+    await cargar();
+    verificar(avisos===2&&intacto()&&texto("error13").includes("borrador"),
+      "Cancelar al abrir JSON protege el mismo borrador.");
+    await ver("study").onsubmit({preventDefault(){}});
+    verificar(app.location.hash==="#inicio"&&avisos===2,"Generar el informe incorpora el borrador sin descartarlo.");
+    await app.generar(ejemplo,true);
+    verificar(!manual.isConnected&&avisos===2,"Las respuestas ya evaluadas no provocan avisos innecesarios.");
+    ver("addClaude").click();
+    const nueva=ver("entries").lastElementChild.querySelector("textarea");
+    nueva.value=x;
+    app.confirm=()=>{avisos++;return true};
+    await cargar();
+    verificar(avisos===3&&!nueva.isConnected,"Aceptar permite reemplazar el borrador y abrir el archivo.");
+  }finally{app.confirm=confirmar}
+  // Los dos protocolos de pedidos comparten identificadores. No deben compartir borradores.
+  await vista("pedidos");
+  form.elements.modelo.value="Solo 18";
+  form.elements.esfuerzo.value="Alto";
+  form.elements.chat.value="Claude";
+  form.elements.respuesta.value='{"O01":["R17",4,1200,"aceptar"]}';
+  await vista("sql");
+  const sql=ver("formSQL");
+  sql.elements.modelo.value="Solo SQL";
+  sql.elements["sql-2"].value='{"P02":[[1,0]]}';
+  await vista("pedidos");
+  verificar(form.elements.modelo.value==="Solo 18"&&form.elements.respuesta.value.includes("O01"),
+    "Navegar por el mismo estudio conserva los borradores.");
+  await app.generar(ejemplo,true);
+  await vista("pedidos");
+  verificar(texto("protocoloPedidos").includes("30 casos")&&!form.elements.modelo.value&&!form.elements.esfuerzo.value&&
+    !form.elements.respuesta.value&&form.elements.chat.value==="ChatGPT",
+    "El piloto histórico no hereda los campos del formulario de 18 pedidos.");
+  form.elements.modelo.value="Solo 30";
+  form.elements.respuesta.value='{"O06":null}';
+  await vista("sql");
+  verificar(!sql.elements.modelo.value&&!sql.elements.P.value&&!sql.elements.Q.value,"El formulario SQL histórico comienza vacío.");
+  await vista("historial");
+  const abrirEntrada=async d=>{
+    const item=[...ver("logEntries").children].find(x=>x.textContent.includes(d.sha256.slice(0,8)));
+    item.querySelector("button").click();
+    await esperar(()=>app.location.hash==="#inicio");
+  };
+  await abrirEntrada(medido);
+  await vista("pedidos");
+  verificar(form.elements.modelo.value==="Solo 18"&&form.elements.esfuerzo.value==="Alto"&&
+    form.elements.chat.value==="Claude"&&form.elements.respuesta.value.includes("O01"),
+    "Reabrir el estudio recupera solo su borrador de pedidos.");
+  await vista("sql");
+  verificar(sql.elements.modelo.value==="Solo SQL"&&sql.elements["sql-2"].value.includes("P02"),
+    "El borrador de SQL se restaura con sus campos originales.");
+  await vista("historial");await abrirEntrada(ejemplo);await vista("pedidos");
+  verificar(form.elements.modelo.value==="Solo 30"&&form.elements.respuesta.value.includes("O06"),
+    "La separación funciona también al regresar al piloto de 30.");
+  await app.generar(parcial,true);await vista("pedidos");
+  verificar(!form.elements.modelo.value&&!form.elements.respuesta.value,"Otro estudio con el mismo protocolo tampoco hereda borradores.");
+
+  const uno={...plantilla,archivo:null,modelo:"Demo A",canal:"Prueba"};
+  const dos={...uno,vuelta:2};
+  await app.generar(await estudio(uno,dos),true);await vista("resumen");
+  verificar(texto("takeaway").includes("2 intentos")&&!texto("takeaway").includes("empataron")&&
+    texto("briefData").includes("Intento 2"),"Repetir una configuración no crea un empate entre modelos.");
+  await app.generar(await estudio(plantilla,{...plantilla,archivo:null,vuelta:2}),true);
+  await vista("resumen");
+  verificar(texto("takeaway").includes("2 intentos")&&texto("takeaway").includes("distintas fuentes"),
+    "Una repetición manual de un registro guardado identifica la mezcla de fuentes.");
+  const vacio={...dos,entregas:["{}"]}, otro={...uno,modelo:"Demo B"};
+  await app.generar(await estudio(uno,vacio,otro),true);await vista("resumen");
+  verificar(texto("takeaway").includes("entre 0 y 22")&&texto("takeaway").includes("distinto número")&&
+    !texto("takeaway").includes("mejor nota"),"Con intentos desiguales se informa del rango observado.");
+
+  async function soloPedidos(respuestas){
+    const serie={...ejemplo.pedidos.series[0],archivo:null,entregas:[JSON.stringify(respuestas)]};
+    const datos={formato:ejemplo.formato,general:null,sql:null,pedidos:{...ejemplo.pedidos,series:[serie]}};
+    await app.generar({...datos,sha256:await app.huella(datos)},true);
+    await vista("resumen");
+  }
+  await soloPedidos({O01:true});
+  verificar(texto("takeaway").includes("0 respuestas válidas de 18")&&texto("briefData").includes("Sin trámites"),
+    "Cero respuestas válidas no se presenta como cero errores.");
+  await soloPedidos({O01:[null,null,null,"revisar"]});
+  verificar(texto("takeaway").includes("no se puede estimar")&&texto("briefData").includes("1 de 18 respuestas válidas"),
+    "Una revisión válida sin aceptaciones no permite estimar el riesgo.");
+  await soloPedidos({...pedidos,O06:["C30",5,900,"aceptar"]});
+  verificar(texto("takeaway").includes("10 de 10")&&texto("takeaway").includes("11 aceptaciones")&&
+    texto("takeaway").includes("1 por error"),"El titular distingue pedidos aptos y aceptaciones incorrectas.");
+
+  async function vueltas(dias){
+    const series=[uno,otro,{...otro,vuelta:2},dos].map((s,i)=>({...s,fecha:"2026-12-"+dias[i]}));
+    await app.generar(await estudio(...series),true);
+    await vista("resultados");
+    return texto("rounds");
+  }
+  const mal=await vueltas([18,17,16,16]);
+  verificar(mal.includes("Las fechas contradicen")&&mal.includes("No se verificó"),"Las fechas imposibles se señalan en pantalla.");
+  const mismoDia=await vueltas([16,16,16,16]);
+  verificar(mismoDia.includes("archivo declara")&&!mismoDia.includes("contradicen"),"Las horas no se infieren de filas del mismo día.");
+  verificar(!(await vueltas([16,17,18,19])).includes("contradicen"),"Se comprueba el orden original de la segunda pareja.");
+  // En el informe inicial, el banco recupera solo las respuestas que existen.
+  const solAlto=app.migrar({archivo:"sol_alto"});
+  const sinArchivo=app.migrar({archivo:"63_astra_bajo"});
+  const solBajo=app.migrar({archivo:"sol_bajo"});
+  const parSol=await estudio(plantilla,solAlto);
+  await app.generar(parSol,true);
+  verificar(texto("save").includes("Guardar estudio"),"Abrir un fichero general no modifica su contenido.");
+  await ver("study").onsubmit({preventDefault(){}});
+  verificar(texto("save").includes("Guardar estudio")&&!ver("alcanceGuardado").hidden&&texto("how").includes("2 de 2 con datos avanzados")&&texto("sql").includes("2 de 2 con datos avanzados"),
+    "El menú refleja las dos referencias avanzadas. La cobertura del piloto se comprueba por separado.");
+  await vista("sql");
+  verificar(!ver("nuevaPruebaSQL").open&&ver("resumenSQL").rows.length===2&&
+    [...ver("resumenSQL").querySelectorAll("button")].every(b=>b.textContent==="6 / 6")&&
+    ver("fallosSQL").children.length===6,"El detalle SQL está disponible sin pegar respuestas.");
+  ver("resumenSQL").rows[1].querySelectorAll("button")[1].click();
+  verificar(texto("tituloSQL").includes("Cobros")&&texto("tituloSQL").includes("Alto"),
+    "La celda de cobros muestra los cálculos del segundo ajuste.");
+  await vista("pedidos");
+  verificar(ver("resumenPedidos").rows.length===2&&texto("coberturaPedidos").includes("Alto")&&
+    !texto("coberturaPedidos").includes("Medio"),"Solo el ajuste sin piloto aparece pendiente.");
+  const auto=(await app.prepararEstudio(parSol,false)).salida;
+  verificar(auto.sql.series.length===2&&auto.pedidos.series.length===1&&auto.sql.series[0].archivo==="sol_medio_01",
+    "Regenerar no duplica filas ni mezcla intentos.");
+  verificar((await app.prepararEstudio(auto,true)).salida.sha256===auto.sha256,"El archivo combinado se vuelve a abrir intacto.");
+  const otroPar=await estudio(sinArchivo,solBajo);
+  await app.generar(otroPar);
+  await vista("sql");
+  verificar(ver("informeSQL").hidden&&ver("nuevaPruebaSQL").open&&texto("coberturaSQL").includes("Astra"),
+    "Quitar los dos ajustes retira las notas anteriores y señala los pendientes.");
+  const manualSol={...plantilla,archivo:null};
+  const lunaVacia=await estudio(...["6_luna_bajo","6_luna_medio"].map(archivo=>app.migrar({archivo})));
+  await app.generar(lunaVacia,true);
+  verificar(texto("tie").includes("Sin comparación")&&texto("findings").includes("Sin respuestas"),
+    "El menú no presenta dos entregas vacías como un empate.");
+  await vista("resumen");
+  verificar(texto("takeaway").includes("Sin respuestas que comparar")&&texto("briefData").includes("0 / 24"),
+    "Las puntuaciones históricas siguen en la tabla.");
+  const mixto=(await app.prepararEstudio(await estudio(manualSol,solAlto),false)).salida;
+  verificar(!mixto.pedidos&&mixto.sql.series.length===1&&mixto.sql.series[0].esfuerzo==="Alto",
+    "Una entrega manual con el nombre de Sol no hereda un resultado de Codex.");
+  await app.generar(auto,true);
+  await vista("pedidos");
+  form.elements.modelo.value="Prueba adicional";
+  form.elements.respuesta.value=JSON.stringify(pedidos);
+  await form.onsubmit({preventDefault(){}});
+  const editado=(await app.prepararEstudio(otroPar,false)).salida;
+  verificar(!editado.sql&&editado.pedidos.series.length===1&&editado.pedidos.series[0].modelo==="Prueba adicional",
+    "Los cambios de selección conservan las respuestas manuales.");
+  await app.generar(parSol,true);
+  await vista("pedidos");
+  form.elements.modelo.value="Piloto corto";
+  form.elements.respuesta.value=JSON.stringify(pedidos);
+  await form.onsubmit({preventDefault(){}});
+  const corto=(await app.prepararEstudio(parSol,false)).salida;
+  verificar(corto.pedidos.protocolo==="pedidos-18"&&corto.pedidos.series.length===1&&corto.sql.series.length===2,
+    "El piloto corto conserva su propio cuestionario y permite incorporar SQL.");
+  await app.generar(auto,true);
+  await vista("pedidos");
+  const filasAv=k=>ver("avanzado"+k).querySelectorAll(".comparativa article").length;
+  verificar(filasAv("Pedidos")===2&&texto("avanzadoPedidos").includes("r58")&&
+    texto("avanzadoPedidos").includes("h65"),"Al reabrir Sol están las dos transcripciones de pedidos.");
+  await vista("nuevo");
+  const ejemplos=ver("ejemplos").querySelectorAll("button");
+  ejemplos[1].click();
+  await ver("study").onsubmit({preventDefault(){}});
+  await vista("sql");
+  verificar(filasAv("SQL")===2&&texto("avanzadoSQL").includes("230 de 231")&&
+    texto("avanzadoSQL").includes("231 de 231"),"Astra distingue entre detectar y diagnosticar.");
+  ver("avanzadoSQL").querySelector(".hallazgo button").click();
+  verificar(ver("avanzadoSQL").querySelector(".pruebaCierres").textContent.includes("135 €"),
+    "Cambiar el cierre 9 por el 10 separa las dos versiones.");
+  await vista("nuevo");
+  ejemplos[2].click();
+  verificar(texto("entries").includes("SQL parcial"),"El selector avisa de las abstenciones de Luna.");
+  await ver("study").onsubmit({preventDefault(){}});
+  verificar(texto("tie").includes("3 diferencias")&&texto("tie").includes("7 de 24")&&texto("tie").includes("24 en ambas"),
+    "Se comparan las siete respuestas compartidas y se mantienen las veinticuatro puntuadas.");
+  await vista("diferencias");
+  verificar(texto("balancePar").includes("En esas respuestas, A acertó 4 y B, 7.")&&
+    ver("gruposPar").querySelector('[data-grupo="enBlanco"] strong').textContent==="17",
+    "El desglose distingue aciertos en común y omisiones.");
+  await vista("resumen");
+  const comparacion=ver("against");
+  comparacion.value= [...comparacion.options].find(o=>o.value&&o.textContent.includes("Astra")).value;
+  comparacion.onchange();
+  verificar(texto("briefData").includes("Las pruebas avanzadas se consultan en el resumen de cada estudio"),
+    "Comparar indica el alcance de los datos guardados.");
+  await vista("sql");
+  verificar(texto("avanzadoSQL").includes("sin responder")&&texto("avanzadoSQL").includes("40 € en vez de 170 €"),
+    "El cierre incorrecto se distingue de los diagnósticos sin contestar.");
+  await vista("pedidos");
+  verificar(texto("avanzadoPedidos").includes("70,76 €")&&texto("avanzadoPedidos").includes("72,01 €"),
+    "El importe aprobado y el correcto están a la vista.");
+  await app.generar(await estudio(plantilla,sinArchivo),true);
+  await vista("sql");
+  verificar(filasAv("SQL")===1&&texto("avanzadoSQL").includes("No participó"),"Cobertura parcial por perfil.");
+  await app.generar(otroPar,true);
+  await vista("pedidos");
+  verificar(!filasAv("Pedidos")&&ver("avanzadoPedidos").querySelector('a[href="#nuevo"]'),
+    "Sin cobertura se ofrecen otras opciones y se limpian resultados anteriores.");
+  const distinto={...plantilla,entregas:["{}"]};
+  await app.generar(await estudio(distinto,{...solAlto,archivo:null,canal:"Otro chat"}),true);
+  await vista("sql");
+  verificar(!filasAv("SQL"),"Una etiqueta coincidente con otra entrega u otro canal no hereda pruebas.");
+  await vista("nuevo");
+  const cajaPropia=ver("entries").lastElementChild.querySelector("textarea");
+  cajaPropia.value="borrador";
+  ejemplos[0].click();
+  verificar(cajaPropia.isConnected&&cajaPropia.value==="borrador"&&texto("avisoEjemplo").length,
+    "Los atajos protegen las entradas propias.");
+  marco.onload=null;
+  await new Promise(resolve=>{
+    marco.onload=resolve;
+    marco.src="index.html?servicios=gemini";
+  });
+  const doc=marco.contentDocument;
+  const buscar=id=>doc.getElementById(id);
+  async function paso(selector,id){
+    doc.querySelector(selector).click();
+    await esperar(()=>!buscar(id).hidden);
+  }
+  await paso(".entry a","ejemplo");
+  const notas=()=>Array.from(doc.querySelectorAll("#roundGrid strong"),e=>e.textContent).join(";");
+  verificar(notas()==="22 / 24;22 / 24"&&doc.querySelectorAll(".marks span:not(:empty)").length===4,
+    "El recorrido muestra ambos errores de cada ajuste.");
+  buscar("roundToggle").click();
+  verificar(notas()==="20 / 24;24 / 24","La repetición usa los otros dos registros.");
+  const abrirEnMarco=ruta=>new Promise(resolve=>{marco.onload=resolve;marco.src=ruta});
+  await abrirEnMarco(buscar("roundDetails").href);
+  const detalle=marco.contentDocument;
+  verificar(detalle.getElementById("secondTurn").getAttribute("aria-pressed")==="true",
+    "Inspeccionar abre las respuestas de la segunda prueba.");
+  await abrirEnMarco(detalle.getElementById("returnRound").href);
+  verificar(marco.contentDocument.getElementById("roundSource").textContent.includes("Segunda prueba"),
+    "Volver al recorrido conserva la segunda prueba.");
+  await abrirEnMarco("index.html?servicios=gemini#ejemplo");
+  const docRecorrido=marco.contentDocument;
+  const buscarRecorrido=id=>docRecorrido.getElementById(id);
+  async function pasoRecorrido(selector,id){
+    docRecorrido.querySelector(selector).click();
+    await esperar(()=>!buscarRecorrido(id).hidden);
+  }
+  docRecorrido.querySelector("#ejemplo .goLab").click();
+  await esperar(()=>!buscarRecorrido("reserva").hidden);
+  docRecorrido.querySelector('[data-choice="aceptar"]').click();
+  verificar(buscarRecorrido("orderStory").textContent.includes("prematura"),"Una condición pendiente requiere revisión.");
+  docRecorrido.querySelector('[data-choice="revisar"]').click();
+  verificar(buscarRecorrido("orderStory").textContent.includes("Buena decisión"),"Se puede corregir la decisión.");
+  await pasoRecorrido("#reserva .goLab","factura");
+  const aporte=docRecorrido.querySelector("#factura .contribution");
+  aporte.querySelector("summary").click();
+  verificar(aporte.open&&aporte.textContent.includes("Usé IA")&&aporte.querySelector("a").hash==="#metodo",
+    "El recorrido permite ver la contribución personal y consultar el método.");
+  buscarRecorrido("billToggle").click();
+  const fallos=()=>Array.from(docRecorrido.querySelectorAll("#faults .miss"),e=>e.textContent[0]).join("");
+  verificar(fallos()==="BF"&&buscarRecorrido("billCount").textContent.startsWith("4 de 6"),
+    "La simulación de 5 € deja escapar los fallos B y F.");
+  buscarRecorrido("billToggle").click();
+  verificar(!fallos()&&buscarRecorrido("billCount").textContent.startsWith("6 de 6")&&
+    docRecorrido.querySelector("#factura .goLab").search==="?servicios=gemini",
+    "Se recupera la prueba original y se conserva la selección.");
+  await pasoRecorrido("#factura .menuLink","portico");
+  verificar(["ejemplo","reserva","factura","servicios","home"].every(id=>
+    buscarRecorrido(id).querySelector(".menuLink").hash==="#portico"),"La flecha izquierda vuelve a la portada desde el recorrido y los ejemplos.");
+  await pasoRecorrido("#portico .setup","servicios");
+  verificar(buscarRecorrido("enter").pathname.endsWith("/comparar.html")&&buscarRecorrido("enter").search==="?servicios=gemini",
+    "Los servicios elegidos llevan al comparador directamente.");
+  await pasoRecorrido("#servicios .menuLink","portico");
+  await pasoRecorrido('#portico a[href="#menu"]',"home");
+  verificar(docRecorrido.querySelectorAll("#home a.place").length===4,"El menú mantiene los cuatro accesos.");
+  estado.textContent="OK · "+document.querySelectorAll("li").length+" comprobaciones";
+}
+if(location.protocol==="file:"){
+  estado.textContent="Usa el servidor local de pruebas indicado en GUIDE.md.";
+}else{
+  marco.onload=()=>comprobar().catch(e=>{estado.textContent="Error · "+e.message;console.error(e)});
+  marco.src="comparar.html";
+}
+</script>
+</html>

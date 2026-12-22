@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Parse or Pause · Inference Lab</title>
+<link rel="stylesheet" href="panel/pedidos.css">
+<script defer src="panel/piloto.js"></script>
+<script defer src="panel/pedidos.js"></script>
+<link rel="stylesheet" href="panel/menu.css">
+<script defer src="panel/menu.js"></script>
+</head>
+<body>
+<main>
+ <header class="withMenu"><a class="menuLink" href="index.html">← Portada</a><a href="index.html#reserva">Volver al recorrido →</a></header>
+ <noscript>Activa JavaScript para explorar los pedidos guardados.</noscript>
+ <section class="hero">
+  <div>
+   <div class="eyebrow">Parse or Pause &nbsp; / &nbsp; Pedidos por mensaje</div>
+   <h1>¿Tramitarías este pedido?</h1>
+   <p>Imagina que trabajas para un proveedor de bebidas. Vendes por cajas y cada bebida tiene un código en tu catálogo. Un cliente te escribe para hacer una reserva.</p>
+  </div>
+  <article class="example">
+   <div class="eyebrow">Mensaje ficticio de un cliente · O06</div>
+   <blockquote>«<mark id="condition">Si queda stock</mark>, reserva 5 cajas de C30 a 9&nbsp;€ cada una.»</blockquote>
+   <dl>
+    <div><dt>Código de producto</dt><dd>C30</dd></div>
+    <div><dt>Cantidad</dt><dd>5 cajas</dd></div>
+    <div><dt>Precio por caja</dt><dd>9 €</dd></div>
+   </dl>
+   <div id="choice" role="group" aria-label="¿Qué harías con la reserva?">
+    <button data-action="aceptar" aria-pressed="false">Reservar ya</button>
+    <button data-action="revisar" aria-pressed="false">Comprobar existencias</button>
+   </div>
+   <div id="feedback" role="status" aria-atomic="true"></div>
+  </article>
+ </section>
+ <section class="results">
+  <div class="eyebrow">Resultados de la prueba</div>
+  <h2>Cada perfil de IA tramitó bien 10 pedidos y la regla, 5</h2>
+  <p>En los 18 mensajes ficticios, cada perfil dejó 8 para revisión y la regla dejó 13. La regla de Python se ajustó al estilo de los mensajes de desarrollo.</p>
+  <p class="risk">La simulación «Solo datos» acepta cada mensaje en que Sol rellenó código, cantidad y precio. Eso habría confirmado tres pedidos por error.</p>
+  <div class="comparison">
+   <div>
+    <h3>Elige cómo procesar los 18 mensajes</h3>
+    <div id="options" role="group" aria-label="Estrategia que se aplica a los 18 mensajes">
+     <button data-key="campos">Solo datos <em>Simulación</em></button>
+     <button data-key="regla">Regla fija <small>Frases predefinidas</small></button>
+     <button data-key="A">Perfil Luna <small>IA · Respuestas guardadas</small></button>
+     <button data-key="B">Perfil Sol <small>IA · Respuestas guardadas</small></button>
+    </div>
+    <p id="balance" aria-live="polite"></p>
+   </div>
+  <div class="flow" role="group" aria-label="Decisiones de la estrategia seleccionada">
+   <span id="strategy" aria-live="polite"></span>
+   <svg id="paths" viewBox="0 0 360 260" preserveAspectRatio="none" aria-hidden="true"></svg>
+   <div id="origin"><b>18</b> mensajes</div>
+   <div class="totals" aria-live="polite">
+    <div class="correcta"><b id="ok"></b><span>Pedidos correctos</span></div>
+    <div class="revision"><b id="review"></b><span>Para revisión</span></div>
+    <div class="critica"><b id="error"></b><span>Pedidos erróneos</span></div>
+   </div>
+  </div>
+  </div>
+ </section>
+ <details id="explorer">
+  <summary>Examinar los 18 mensajes uno a uno</summary>
+ <div class="strip">
+  <h2><span id="current"></span></h2>
+  <div class="legend"><span class="correcta">✓ Tramitado</span><span class="revision">Ⅱ Revisión necesaria</span><span class="evitable">↺ Revisión evitable</span><span class="critica">! Pedido erróneo</span></div>
+ </div>
+ <div id="cases" role="group" aria-label="Elige un mensaje"></div>
+ <div class="detail">
+  <article aria-live="polite">
+   <div class="eyebrow" id="case"></div>
+   <blockquote id="message"></blockquote>
+   <h2 id="decision"></h2>
+   <p id="reason"></p>
+  </article>
+  <div>
+   <table>
+    <caption>Cómo interpretó el mensaje cada sistema</caption>
+    <thead><tr><th>Sistema</th><th>Producto</th><th>Cajas</th><th>€/caja</th><th>Acción</th></tr></thead>
+    <tbody id="rows"></tbody>
+   </table>
+   <p class="note">Una raya indica un dato sin determinar. La referencia es la decisión esperada para este ejercicio.</p>
+  </div>
+ </div>
+ </details>
+ <section class="conclusion">
+  <h2>¿Qué automatizaría?</h2>
+  <p>Probaría la IA para preparar los pedidos y pediría a una persona que los confirmara antes de enviarlos. Diez pedidos tramitados por perfil aún son pocos para saber con qué frecuencia fallaría con clientes reales.</p>
+  <p><a href="comparar.html#pedidos">Evaluar respuestas de mi modelo ↗</a></p>
+ </section>
+ <details>
+  <summary>Cómo se hizo la prueba y qué límites tiene</summary>
+  <p>Usamos 18 mensajes ficticios, un producto por petición y precios en euros. La referencia exige un pedido firme, un código inequívoco, una cantidad positiva y un precio actual explícito por caja. Una rectificación clara sustituye al valor anterior. Las referencias aún requieren validación humana.</p>
+  <p>Una regla de Python reconoce un conjunto limitado de frases directas. Comparamos su salida con dos ejecuciones archivadas del mismo cuestionario de 30 casos. Aquí puntuamos únicamente los 18 de pedidos. Este ejercicio es independiente del comparador de 24 preguntas.</p>
+  <ul id="profiles"></ul>
+  <p>Los perfiles solicitados tenían instrucciones de rol distintas. No se verificó la identidad efectiva de los modelos. El corrector admitió respuestas agrupadas y planas, aunque se había solicitado el formato plano.</p>
+  <p>En «Solo datos» conservamos los datos extraídos por Sol y sustituimos su decisión por una comprobación de campos completos. Es una simulación local. No se pidió otra respuesta al modelo.</p>
+  <p>Tramitar un pedido con algún dato incorrecto o que debía revisarse cuenta como error crítico. El riesgo observado se calcula sobre los trámites. Una revisión es evitable si la referencia permitía tramitar. Un formato inválido obliga a revisar.</p>
+  <p>Los seis ejemplos reservados quedan fuera de esta página. Tampoco se midieron tiempo ni coste por pedido. En el proyecto puedes reproducir las cifras con <code>python exportar_panel.py</code>.</p>
+  <small>Huella SHA-256 del cuestionario</small><code id="fingerprint"></code>
+ </details>
+</main>
+</body>
+</html>

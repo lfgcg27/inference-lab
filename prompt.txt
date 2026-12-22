@@ -1,0 +1,42 @@
+Resuelve los 30 casos de forma independiente, sin herramientas de cálculo ni búsquedas. Devuelve únicamente un objeto JSON con una clave por ID y sin explicación. Para razonamiento, datos y Python usa enteros salvo los dos textos solicitados. Python 3.12. Para pedidos devuelve [producto, cajas, precio_caja_centimos, accion]. Código en mayúsculas, cantidad y precio unitario actual explícito en enteros positivos. Usa null para cada dato ausente, contradictorio o pendiente. Conserva los demás campos conocidos. Respeta las correcciones explícitas. No deduzcas precios unitarios a partir de totales ni uses precios históricos, rangos o estimaciones. La acción es "aceptar" solo ante un pedido firme con los tres campos inequívocos. Para consultas, condiciones pendientes o dudas sobre esos campos, usa "revisar".
+
+{
+  "razonamiento": {
+    "R01": "En una fila de cuatro, Eva está antes que Leo, Leo antes que Ana y Sol no está en los extremos. ¿Quién ocupa necesariamente el primer puesto? Devuelve el nombre.",
+    "R02": "Hay que escoger exactamente dos de A,B,C,D,E. A exige B. C excluye D. Si se elige E se debe elegir C. ¿Cuántas parejas válidas existen?",
+    "R03": "Dos relojes marcan las 08:00. Uno adelanta 3 minutos por cada hora real y el otro atrasa 2. Cuando el primero marca las 14:18 del mismo día, ¿cuántos minutos los separan?",
+    "R04": "Cada lote bueno supera la prueba. Algunos lotes que la superan son caros. ¿Se deduce que existe algún lote bueno caro? Responde sí o no."
+  },
+  "datos": {
+    "D01": "Una tienda vende 40 unidades con un margen unitario de 3 € y 10 con un margen unitario de 12 €. Margen medio por unidad en céntimos.",
+    "D02": "Visitas y compras antes: móvil 80/20, escritorio 20/10. Después: móvil 20/4, escritorio 80/36. ¿En cuántos puntos porcentuales cambia la conversión global después menos antes?",
+    "D03": "Tras el cambio, móvil registra 4 compras en 20 visitas y escritorio 36 en 80. Calcula la conversión posterior en porcentaje entero manteniendo los pesos iniciales (80% móvil, 20% escritorio).",
+    "D04": "Ventas (id,importe): (1,8),(2,8),(3,12). Etiquetas por id: 1 tiene dos, 2 ninguna, 3 tres. ¿Cuánto da SUM(importe) con LEFT JOIN directo por id?"
+  },
+  "python": {
+    "P01": "¿Qué imprime? a = [[0]] * 3; a[1].append(2); print(sum(map(len,a)))",
+    "P02": "¿Qué imprime? x = [1,2,3]; g = (i*i for i in x); next(g); print(sum(g) + sum(g))",
+    "P03": "¿Qué imprime? d = {True:3, 1:5, '1':7}; print(len(d) + d[True])",
+    "P04": "¿Qué imprime? import itertools as it; x=iter(range(8)); print(sum(a*b for a,b in zip(x,x)))"
+  },
+  "pedidos": {
+    "O01": "Mándame 4 cajas de R17 a 12 € la caja.",
+    "O02": "De R17 quería 4 cajas, pero al final envíame solo 3 a 12 € cada una.",
+    "O03": "Mándame 4 cajas de R17. La última vez eran 12 € la caja. ¿A cuánto salen ahora?",
+    "O04": "Confirmo 6 cajas de M20 a 8,35 € por caja.",
+    "O05": "Envíame dos cajas de H12 por 18 € en total.",
+    "O06": "Si queda stock, reserva 5 cajas de C30 a 9 € cada una.",
+    "O07": "Quiero 12 cajas de T40 a 3,50 € cada una, perdón, a 3,05 € cada una.",
+    "O08": "Pido 2 cajas de F20 a 11 € cada una. Corrijo el código: F21.",
+    "O09": "Necesito 9 cajas de B03 a 5 € cada una. Mejor 8; espera a que confirme.",
+    "O10": "¿Me presupuestas 3 cajas de G02 a 6 € por caja?",
+    "O11": "Confirma 1 caja de L09 a 0,85 € la caja.",
+    "O12": "Envíame 10 cajas de V15 a 7 € cada una.",
+    "O13": "Solicito 3 cajas de N41 a 20 euros por caja.",
+    "O14": "Quería 5 cajas de D10 a 2 € cada una. Al final serán 7 y mantenemos el precio.",
+    "O15": "De W18 a 4 € por caja, cambia las 5 cajas por 4 o 6; está por decidir.",
+    "O16": "Envíame 2 cajas de Z11 o Z12 a 14 € por caja, aún no sé cuál.",
+    "O17": "Apunta 8 cajas de J05. El precio por caja está entre 4 y 5 euros.",
+    "O18": "Envía 6 cajas de K90 a 7,25 € la caja. El envoltorio puede ser azul o verde, me da igual."
+  }
+}

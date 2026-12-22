@@ -1,0 +1,29 @@
+.ejemplos{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin:14px 0 20px}
+.ejemplos button{font:inherit;font-size:15px;text-align:left;border:0;border-bottom:1px solid #426d73;color:#99eadd;background:none;padding:6px 0;cursor:pointer}
+.ejemplos button:hover{color:white;border-color:white}
+.ejemplos button:focus-visible,.avanzado button:focus-visible{outline:2px solid #9deee1;outline-offset:3px}
+.ejemplos span{display:block;color:#bbc8da;font-size:13px;margin-top:3px}
+#avisoEjemplo:empty{display:none}
+#entries .disponible{display:block;margin:9px 0 0;color:#a6d9cd;font-size:14px;line-height:1.55}
+.avanzado,.avanceResumen,.anterior{overflow-wrap:anywhere;line-height:1.55}
+.avanzado p,.avanceResumen p{max-width:76ch;color:#c5cfdf}
+.avanzado .kicker{margin:20px 0 12px;color:#99eadd}
+.comparativa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px 36px;margin-block:26px}
+.comparativa article,.hallazgo,.avanceResumen{border-top:1px solid #314151;min-width:0;padding:16px 0}
+#main .avanzado h2,.avanceResumen h2{font-size:clamp(21px,2.4vw,27px);font-weight:520;letter-spacing:-.03em;line-height:1.22;margin:5px 0 16px}
+.datoPrincipal{font-size:clamp(20px,2vw,24px);font-weight:500;color:#e3efff}
+.avanzado .riesgo{color:#ffb488}
+.avanzado .acierto,.hallazgo h2{color:#a2e8de}
+.avanzado pre,.pruebaCierres{white-space:pre-wrap;word-break:break-word;background:#111720;padding:14px;border-radius:6px;font:14px/1.65 ui-monospace,monospace}
+.avanzado small{color:#a6b5c8}
+#main .avanzado details{margin:12px 0;padding:0;border:0}
+#main .avanzado summary,.anterior>summary{cursor:pointer;color:#a6d9ff}
+.anterior{margin:26px 0;padding-block:19px;border-top:1px solid #38404e}
+.sinDatos,.avanceResumen{margin-block:18px}
+.sinDatos a,.avanceResumen a,#avisoEjemplo a{display:inline-block;color:#9beadd;margin:6px 20px 6px 0}
+@media(max-width:620px){
+ .ejemplos{display:grid;grid-template-columns:1fr;gap:1px}
+ .ejemplos span{display:inline;margin-left:6px}
+ .ejemplos button{padding:9px 0}
+ #entries .disponible{font-size:13px}
+}

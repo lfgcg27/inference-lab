@@ -1,0 +1,14 @@
+{
+  "version": "02103fbcc366df9ba86cf905ee6b886996281dd13c7e1af8bd3a72a6cb3fc4ea",
+  "modelo_solicitado": "gpt-6.2-sol",
+  "esfuerzo": "high",
+  "repeticion": 2,
+  "fecha": "2026-12-17",
+  "canal": "Codex",
+  "rol": "default",
+  "modelo_verificado": null,
+  "esfuerzo_verificado": null,
+  "coste": null,
+  "latencia": null,
+  "consumo": null
+}

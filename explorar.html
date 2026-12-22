@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Inference Lab · Explorar</title>
+<link rel="stylesheet" href="panel/estilos.css">
+<script defer src="panel/datos.js"></script>
+<script defer src="panel/tareas.js"></script>
+<script defer src="panel/cobertura.js"></script>
+<script defer src="panel/interfaz.js"></script>
+<link rel="stylesheet" href="panel/filamentos.css">
+<script defer src="panel/filamentos.js"></script>
+<script defer src="panel/explorar.js"></script>
+<style>
+.over{color:#92d8ff}
+.link{color:#92d8ff}
+.card,dialog,select,input,.remove,.btn,.hint,#evidence,.sums,.sums td:last-child{background:#10141d;color:var(--ink);border-color:#303844;border-radius:8px}
+.sums td:last-child,.hint{background:#172536}
+.btn:hover,.remove:hover,select:hover{background:#253043}
+.dialog,dialog::backdrop{background:#020309cc}
+dialog{background:#11151e}
+.yes{background:#103634;color:#9beede}
+.no{background:#40241f;color:#ffb48e}
+.skip{background:#272c38;color:#c4ccda}
+.missing{background:#3e3423;color:#f6d69d}
+.legend span{background:none;color:inherit}
+.matrix button{color:#102d29;border-radius:4px}
+.matrix button[aria-pressed=true]{box-shadow:0 0 0 2px #030509,0 0 0 4px #d7edff}
+#evidence div,.sums td,.sums th,.defect{border-color:var(--line)}
+.defect .no~small{color:#ffae8c}
+.details-extra{margin-top:24px;padding-bottom:24px}
+.details-extra .bars{max-width:660px}
+.details-extra .figure{max-width:540px;margin:20px auto;background:#0d302d;border-radius:8px}
+.details-extra p{max-width:72ch;margin:15px 0}
+#pairing{--accent:#c0aaff}
+#pairing .over{color:var(--accent)}
+#pairing .sub{max-width:730px}
+.match{display:grid;grid-template-columns:1fr 1.18fr;gap:5%;border-block:1px solid var(--line);margin:28px 0;padding:28px 0 36px}
+.match>div{min-width:0}
+.pick{display:flex;gap:10px;margin-bottom:22px}
+.pick button{padding:9px 16px;font:16px Consolas,monospace;border:1px solid #ffffff47;border-radius:4px}
+.pick button[aria-pressed=true],.pick button:hover{background:#d7caff;color:#100c20;border-color:transparent}
+#pairing h2{font-weight:500;font-size:30px}
+#pairing p{margin:13px 0}
+#diffRows>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+#diffRows>div:last-child{border:0}
+#diffRows samp{font:16px/1.6 Consolas,monospace;overflow-wrap:anywhere;min-width:0}
+#diffRows span{color:#bcc4d4;min-width:100px}
+#diffRows .right samp{color:#93ebd4}
+#diffRows .wrong samp{color:#ffaf8a}
+#diffPrompt{color:#d5d9e3;background:#11141e}
+.jumps{display:flex;flex-wrap:wrap;gap:18px 34px;margin-bottom:20px}
+@media(max-width:860px){
+ .match{grid-template-columns:1fr;gap:12px;padding:20px 0}
+ .pick{gap:7px}.pick button{flex:1;padding:10px 6px}
+ #diffRows>div{flex-wrap:wrap}
+ .back{margin-bottom:20px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.wordmark{text-decoration:none}
+.backline{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.backline>a:last-child{font-size:14px;color:#b1c9df;text-decoration:none}
+.backline a:hover{text-decoration:underline}
+.turns{display:flex;gap:30px;border-bottom:1px solid var(--line);margin:25px 0}
+.turns button{color:var(--muted);padding:10px 0;border-bottom:2px solid transparent}
+.turns button[aria-pressed=true]{color:#e1d7ff;border-color:#c0aaff}
+.turns button:hover{color:white}
+.readout{display:grid;grid-template-columns:1.55fr 1fr;gap:6%;align-items:center}
+#pairing .readout p{margin:0;color:#e0e6f4}
+#traces{display:grid;gap:14px}
+.trace{display:grid;grid-template-columns:55px 1fr 1fr 74px;align-items:center;gap:14px}
+.trace strong{white-space:nowrap;font-size:22px;font-weight:500;letter-spacing:-.03em;text-align:right}
+.trace span{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;align-items:center}
+.trace i{display:block;height:24px;border-radius:2px;background:#88daca}
+.trace+.trace i{background:#bda4ff}
+.trace i.miss{background:none;color:#ffad89;font:600 16px/24px monospace;text-align:center}
+.trace i.chosen{box-shadow:0 0 0 2px #07090e,0 0 0 3px #fff}
+#pairing p.guide{color:var(--muted);font-size:14px;margin:18px 0}
+#pairing .limit{max-width:86ch;color:var(--muted);margin:20px 0}
+#pairing .limit strong{color:var(--ink)}
+@media(max-width:860px){
+ .readout{grid-template-columns:1fr;gap:22px}
+ #pairing .sub{font-size:16px}
+ .turns{margin:14px 0 22px}
+ .trace{grid-template-columns:44px 1fr 1fr 56px;gap:7px;font-size:14px}
+ .trace strong{font-size:16px}
+ .trace span{gap:2px}
+ .trace i.miss{font-size:12px}
+ .trace i.chosen{box-shadow:0 0 0 1px white}
+}
+@media(max-width:500px){
+ .trace{grid-template-columns:43px 1fr 56px;gap:5px}
+ .trace span{grid-column:2}
+ .trace strong{grid-column:3;grid-row:1/3}
+ .trace .level{grid-row:1/3;align-self:center}
+ .trace i{height:14px}
+ .trace i.miss{line-height:14px}
+ .backline>a:last-child{font-size:12px}
+}
+.sqlStory{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:6%;padding:26px 0;border-block:1px solid var(--line)}
+.sqlStory h2{font-weight:500}
+.sqlStory p,.takeaway{margin:16px 0;max-width:80ch;font-size:17px}
+.sqlStory .figure{background:radial-gradient(ellipse at 70% 40%,#132738,transparent 65%),#0b111c;border-radius:10px;border:1px solid #293648}
+#switch{background:#a0efe2;color:#04131a;padding:13px 20px;border-radius:6px;font-weight:600;line-height:1.35}
+#switch:hover{background:#c9fff6}
+#mapNote{color:#a0efe2}
+#sqlEditor .columns{margin-top:24px}
+#sqlEditor .hint{color:var(--ink)}
+#sqlEditor .card{min-width:0}
+.pick{flex-wrap:wrap}
+.pick button{font:15px "Segoe UI",sans-serif;text-align:center;padding:9px 8px;flex:1 1 43%}
+#pairing #diffText,#reason{color:var(--ink)}
+#diffRows samp{font:500 17px/1.5 "Segoe UI",sans-serif}
+#allValues p{white-space:pre-line}
+#selection .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+#selection .tiles button{font:14px/1.35 "Segoe UI",sans-serif;padding:9px 4px;overflow-wrap:anywhere}
+#questionIntro{margin-block:12px}
+#comparison pre{font:15px/1.5 "Segoe UI",sans-serif}
+#evidence samp{font:15px/1.45 "Segoe UI",sans-serif;white-space:pre-line}
+@media(max-width:860px){.sqlStory{grid-template-columns:minmax(0,1fr);gap:10px}.sqlStory p,.takeaway{font-size:16px}}
+@media(max-width:520px){#selection .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.turns{gap:16px}.turns button{line-height:1.3;text-align:left}.pick button{font-size:14px}.sqlStory .figure{padding:12px}}
+</style>
+<link rel="stylesheet" href="panel/menu.css">
+<script defer src="panel/menu.js"></script>
+</head>
+<body>
+<noscript>Activa JavaScript para explorar las respuestas guardadas.</noscript>
+<main id="main" tabindex="-1">
+ <section id="home" data-vista="inicio">
+  <div id="scene">
+   <canvas id="waves" aria-hidden="true"></canvas>
+   <a class="menuLink" href="index.html">← Portada</a>
+   <div id="intro">
+    <h1>¿Ayuda pedir<br>más esfuerzo?</h1>
+    <p>En la primera ronda de Codex, <b>7 de 9 modelos</b> sumaron más aciertos con esfuerzo alto que con medio. Dos empataron.</p>
+   </div>
+   <a class="place" id="findings" href="#modelos">
+    <span class="pin"></span><span class="copy">
+     <span class="label">Resultados <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
+     <strong><span id="med"></span><i>→</i><span id="high"></span></strong>
+     <span class="explain">Aciertos sobre 216 al pasar de medio a alto.</span>
+    </span>
+   </a>
+   <a class="place" id="how" href="#metodo">
+    <span class="pin"></span><span class="copy">
+     <span class="label">Método <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
+     <strong>24 preguntas</strong>
+     <span class="explain">Cómo se puntúa cada respuesta.</span>
+    </span>
+   </a>
+   <a class="place" id="tie" href="#empate">
+    <span class="pin"></span><span class="copy">
+     <span class="label">El caso de GPT-6.2 Sol <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
+     <strong>22 de 24</strong>
+     <span class="explain">La misma nota oculta cuatro diferencias.</span>
+    </span>
+   </a>
+   <a class="place" id="sql" href="#laboratorio">
+    <span class="pin"></span><span class="copy">
+     <span class="label">Laboratorio SQL <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
+     <strong>6 fallos</strong>
+     <span class="explain">Otro experimento. ¿Puedes detectarlos con tres pruebas?</span>
+    </span>
+   </a>
+   <div id="cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 5 5 16 3-7 7-3Z"/><path d="M2 8H0M10 3V0M3 3 1 1"/></svg><a href="parse-or-pause.html">Caso empresarial ↗</a><a href="comparar.html">Comparar ↗</a></div>
+   <button id="still" aria-label="Pausar movimiento"></button>
+  </div>
+ </section>
+ <section data-vista="empate" id="pairing" hidden>
+    <div class="backline"><a class="menuLink" href="index.html">← Portada</a><a id="returnRound" href="index.html#ejemplo">Volver al recorrido →</a></div>
+   <div class="over">GPT-6.2 Sol · Prueba en Codex</div>
+   <h1>La misma nota, distintos errores</h1>
+   <p class="sub">¿Merece la pena pedirle a la IA que razone más? Probamos el mismo modelo con esfuerzo medio y alto. Le dimos 24 preguntas, desde planificar la producción de una fábrica hasta predecir qué hará un programa.</p>
+   <div class="turns" role="group" aria-label="Vuelta del estudio">
+    <button aria-pressed="true" id="firstTurn">Primera prueba</button>
+    <button aria-pressed="false" id="secondTurn">Segunda prueba · mismas preguntas</button>
+   </div>
+   <div class="readout">
+    <div id="traces" aria-label="Aciertos por nivel de esfuerzo"></div>
+    <p id="turnSummary" aria-live="polite"></p>
+   </div>
+   <p class="guide">Cada marca es una pregunta y cada cruz, un error. Elige una tarea para ver en qué se equivocó el modelo.</p>
+   <div class="match">
+    <div>
+     <div class="pick" id="differences" role="group" aria-label="Preguntas con distinto resultado"></div>
+     <h2 id="diffTitle" aria-live="polite"></h2>
+     <p id="diffTask"></p><p id="diffText"></p>
+    </div>
+    <div>
+     <div id="diffRows"></div>
+     <details><summary>Ver qué significa cada valor</summary><div id="allValues"></div></details>
+     <details><summary>Leer la pregunta original</summary><pre id="diffPrompt"></pre></details>
+    </div>
+   </div>
+   <p class="limit"><strong>¿Qué haría antes de elegir?</strong> Revisaría qué errores afectan a mi trabajo. Al repetir las mismas preguntas, alto obtuvo cuatro aciertos más que medio. Para saber si la ventaja se mantiene, habría que probar tareas nuevas.</p>
+   <div class="jumps"><a class="link" href="#metodo">Cómo se puntúa →</a><a class="link" href="#modelos">Ver los nueve modelos →</a><a class="link" href="comparar.html">Crear mi estudio →</a></div>
+ </section>
+  <section data-vista="modelos" hidden>
+    <div class="backline"><a class="menuLink" href="index.html">← Portada</a><a href="#inicio">Resumen del ejemplo ↗</a></div>
+    <div class="over">24 preguntas · Primera prueba en Codex</div>
+    <h1>¿Qué cambia al pedir más razonamiento?</h1>
+    <p class="sub">La tabla reúne las primeras respuestas guardadas a 24 preguntas sintéticas por ajuste de Codex. <strong>Siete de los nueve modelos sumaron más aciertos en alto que en medio.</strong> Pulsa una cifra para examinar los errores y las omisiones. <a href="#metodo">Cómo hicimos la prueba</a></p>
+    <div class="filters">
+      <label>Área <select id="area"><option value="">Todas las áreas</option></select></label>
+      <label>Mostrar <select id="metric"><option>Aciertos</option><option>Preguntas en blanco</option><option>Aciertos con formato estricto</option></select></label>
+      <button class="link" id="resetFilters">Restablecer</button>
+    </div>
+    <div class="columns">
+      <article class="card">
+        <table class="matrix">
+          <thead><tr><th>Modelo solicitado</th><th>Bajo</th><th>Medio</th><th>Alto</th></tr></thead>
+          <tbody id="matrix"></tbody>
+        </table>
+        <p class="note" id="matrixNote"></p>
+      </article>
+      <article class="card" id="selection">
+        <div class="over">Elige una pregunta para ver la corrección</div>
+        <h2 id="profile" aria-live="polite"></h2>
+        <div class="summary" id="summary"></div>
+        <div id="questions"></div>
+        <div class="legend"><span class="yes">Acierto</span><span class="no">Error</span><span class="skip">En blanco</span><span class="missing">Sin entregar</span></div>
+        <p class="note" id="strictNote"></p>
+        <a class="link" href="#metodo">Criterios y límites <span>→</span></a>
+      </article>
+    </div>
+    <details class="details-extra">
+     <summary>¿Cuánto mejoraron en conjunto?</summary>
+     <p>En la primera vuelta, <b id="gains">7 de 9 modelos</b> acertaron más preguntas con esfuerzo alto que con medio. Dos empataron.</p>
+     <p>Cada barra suma 216 preguntas, 24 por modelo. Las omisiones puntúan cero. De los 29 aciertos netos adicionales con esfuerzo alto, 16 proceden de preguntas que quedaron en blanco con esfuerzo medio.</p>
+     <div class="bars"><div id="bars"></div>
+      <div class="legend"><span class="yes">Aciertos</span><span class="no">Errores</span><span class="skip">Omisiones</span></div>
+     </div>
+    </details>
+  </section>
+
+  <section data-vista="laboratorio" hidden>
+    <div class="backline"><a class="menuLink" href="index.html">← Portada</a><a href="index.html#factura">Volver al recorrido →</a></div>
+    <div class="over">Laboratorio SQL · Facturación</div>
+    <p><a class="link" href="comparar.html#sql">Probar facturación y cobros con mi modelo ↗</a></p>
+    <h1>¿Cómo detectar un cobro indebido?</h1>
+    <p class="sub">Una compañía de agua calcula las facturas con una consulta SQL. Preparamos nueve ejemplos de facturas y seis versiones defectuosas de esa consulta. ¿Cuántas facturas tendría que revisar la IA para detectar los seis fallos?</p>
+    <div class="sqlStory">
+     <div>
+      <h2>¿Cobrarías 5 € o nada?</h2>
+      <p>El día 10 hay que facturar dos contadores. El primero acaba de darse de baja. En el segundo, una nueva tarifa de 0 € sustituye a la de 5 €. <strong>Ese día no hay nada que cobrar.</strong></p>
+      <p><strong>A Sol le bastaron tres facturas.</strong> En la nº 6 predijo 0 €. Si el programa cobra 5 €, sabemos que está aplicando la tarifa antigua.</p>
+      <button id="switch">Simular que Sol espera cobrar 5 €</button>
+      <p id="mapNote" role="status"></p>
+     </div>
+     <article class="figure">
+      <div class="figuretop"><span class="mono">Sol · Esfuerzo medio</span><strong id="score" aria-live="polite"></strong></div>
+      <svg id="map" viewBox="0 0 470 237" role="img" aria-label="Fallos que detecta cada prueba"></svg>
+      <div class="figurebottom">Izquierda · Factura e importe previsto en euros. Cada línea señala un fallo que descubriría esa factura.</div>
+     </article>
+    </div>
+    <p class="takeaway"><strong>Una buena prueba admite varias soluciones.</strong> Hay 15 tríos de facturas que descubren los seis fallos. En los dos ejercicios SQL, aceptar solo la primera combinación mínima por orden numérico habría descartado <strong>4 de 14</strong> soluciones válidas. Al incluir también Python, automatización y negocio, habríamos rechazado <strong id="rejected"></strong>.</p>
+    <details class="details-extra">
+     <summary>¿Cómo sabemos qué fallos detecta cada prueba?</summary>
+     <p>Calculamos la factura correcta en SQLite y repetimos el cálculo con cada versión defectuosa. Si la IA predijo el total correcto y una versión devuelve otro importe, la prueba descubre ese fallo. Si el total esperado es incorrecto, descartamos esa prueba completa.</p>
+     <p>El fallo B cobra también la tarifa que termina justo ese día. El F ignora las cuotas de cero y recupera una antigua. Si descartamos la prueba 6, las otras dos no detectan B ni F.</p>
+    </details>
+    <details class="details-extra" id="sqlEditor">
+     <summary>Experimentar con otras soluciones y editar las pruebas</summary>
+     <p>Este editor es independiente del ejemplo anterior. Elige una propuesta de la IA y cambia un importe. Intenta detectar los seis fallos con solo tres pruebas. Puedes recuperar la propuesta original con «Restablecer».</p>
+    <div class="columns">
+      <article class="card">
+        <div class="row"><label for="preset">Propuesta de la IA</label><button class="link" id="restore">Restablecer</button></div>
+        <select id="preset"></select>
+        <div class="inputsHead"><span>Escenario</span><span>Suma esperada</span><span></span></div>
+        <div id="editor"></div>
+        <div class="row editBtns"><button id="add" class="link">+ Añadir escenario</button><button id="demo" class="btn">Probar con un error</button></div>
+        <div class="hint" id="hint"></div>
+        <details><summary>Ver datos y reglas del caso</summary><pre id="statement"></pre></details>
+        <details><summary>Ver los datos para reproducir la prueba</summary><pre id="json"></pre></details>
+      </article>
+      <article class="card">
+        <div class="row"><div class="over">Fallos que detecta tu propuesta</div><span class="badge" id="status"></span></div>
+        <div id="coverage" aria-live="polite"></div>
+        <div id="defects"></div>
+        <p id="feedback" class="note"></p>
+      </article>
+    </div>
+    <details class="below"><summary>¿Cómo sé si mi solución es mínima?</summary>
+      <p>Hay 511 grupos no vacíos que se pueden formar con nueve escenarios. Python los busca por tamaño hasta encontrar todos los mínimos. En este caso hay 15 soluciones de tres escenarios. Ninguna pareja cubre los seis defectos.</p>
+      <p>La demo usa resultados precalculados en SQLite. Cada variante introduce un solo defecto. Una prueba válida lo detecta cuando la variante devuelve una suma distinta de la referencia. Los cambios se mantienen solo en esta página.</p>
+      <a class="link" href="#metodo">Ver el método <span>→</span></a>
+    </details>
+    </details>
+  </section>
+
+  <section data-vista="metodo" hidden>
+    <div class="backline"><a class="menuLink" href="index.html">← Portada</a><a href="#inicio">Resumen del ejemplo ↗</a></div>
+    <div class="over">Método · Reto</div>
+    <h1>¿De dónde sale cada puntuación?</h1>
+    <p class="sub">Usamos las mismas preguntas en cada ajuste y calculamos las soluciones con Python. El informe muestra la nota, qué preguntas falló cada ajuste y cuáles quedaron sin respuesta.</p>
+    <p class="files"><a href="ronda.md">Datos de la ronda</a> · <a href="regresion.md">Pruebas con soluciones alternativas</a> · <a href="auditoria-tecnica.md">Auditoría técnica</a></p>
+    <details class="below"><summary>Qué decidí evaluar y cómo utilicé la IA</summary>
+      <p>Quería saber cuándo merece la pena aumentar el esfuerzo de un modelo. Decidí conservar los errores por pregunta y añadir casos de pedidos y facturación para ver qué consecuencias tenían. Usé IA para desarrollar el código, preparar los casos y verificar los cálculos.</p>
+    </details>
+    <div class="guide">
+      <article>
+        <h2>1. Probamos cada tarea con datos distintos</h2>
+        <div>
+          <p>Preparamos 12 tareas. Por ejemplo, encontrar las facturas que suman tres pagos. En la primera versión, el primer pago es de 337. En la segunda es de 355. Cambiar los importes nos permite ver si la IA sabe resolver otra variante.</p>
+          <p>Agrupamos las primeras versiones en un mensaje de 12 preguntas (X) y las otras 12 en otro (Y). Pedimos que se resolviera cada parte en una conversación nueva y sin herramientas, para que la primera respuesta no sirviera de pista.</p>
+          <p>En Codex pedimos nueve modelos con tres niveles de razonamiento por modelo. Son 27 ajustes sobre las mismas 24 preguntas.</p>
+        </div>
+      </article>
+      <article>
+        <h2>2. Damos un punto por respuesta exacta</h2>
+        <div>
+          <p>Un programa en Python compara la respuesta con la solución calculada de antemano. Comprueba el valor, el tipo de dato y el orden de las listas. Si se piden tres datos y solo dos son correctos, la pregunta vale cero.</p>
+          <p>Fíjate en lo que ocurrió con GPT-6.2 Sol en la primera prueba.</p>
+          <label for="pair">Elige una de las cuatro preguntas en las que solo acertó un nivel</label>
+          <select id="pair"></select>
+          <div id="evidence" aria-live="polite"></div>
+          <p id="reason"></p>
+          <details><summary>Leer la pregunta original</summary><pre id="original"></pre></details>
+          <details><summary>¿Qué ocurre si falta una respuesta?</summary>
+            <p>En estas preguntas, escribir null o dejar fuera el identificador cuenta como omisión y suma cero. Una respuesta con contenido que falla cuenta como error y también suma cero. El máximo sigue siendo 24.</p>
+            <p>La medida opcional «Aciertos con formato estricto» anula los 12 resultados de un formulario si falta algún identificador, incluso al filtrar por área. Un null explícito solo afecta a su pregunta.</p>
+          </details>
+        </div>
+      </article>
+      <article>
+        <h2>3. Sumamos ambas partes</h2>
+        <div>
+          <table class="sums">
+            <caption>GPT-6.2 Sol · Aciertos en la primera vuelta</caption>
+            <thead><tr><th>Esfuerzo</th><th>X / 12</th><th>Y / 12</th><th>Total / 24</th></tr></thead>
+            <tbody id="totals"></tbody>
+          </table>
+          <p><strong>Medio y alto empataron a 22.</strong> Acertaron 20 preguntas en común. Solo medio acertó al seguir el programa X09 y al mover letras en Y04. Solo alto acertó al ordenar letras en X07 y al planificar la producción en X12.</p>
+          <p>Si sumamos los aciertos de los nueve modelos, cada nivel de esfuerzo tiene un máximo de 9 × 24 = 216 puntos.</p>
+          <a class="link" href="#modelos">Comprobarlo en la tabla →</a>
+        </div>
+      </article>
+      <article>
+        <h2>4. Interpretamos el resultado</h2>
+        <div>
+          <p>Repetir la prueba significa volver a hacer las mismas 24 preguntas. Esta vez Sol acertó 20 con esfuerzo medio y 24 con alto. ¿Se mantendría la ventaja con casos nuevos? Habría que comprobarlo.</p>
+          <p>Al sumar los nueve modelos, contamos 119 aciertos con esfuerzo medio y 148 con alto. De los 29 aciertos adicionales, 13 son la diferencia neta donde ambos contestaron y 16 proceden de preguntas que quedaron en blanco con esfuerzo medio.</p>
+          <details><summary>Qué se registró y qué queda sin verificar</summary>
+            <p>Conservamos la primera entrega final disponible, incluso si estaba vacía. Dos solicitudes de GPT-6 Sol alto se interrumpieron antes de recibir respuesta y se volvieron a pedir. Seis combinaciones procedían de ensayos previos y 21 se probaron después. Cada área ocupa posiciones fijas. El recálculo comprueba la puntuación de las transcripciones, pero no puede detectar por sí solo un error al copiar las respuestas.</p>
+            <p>Los nombres y esfuerzos indican lo solicitado en Codex. No verificamos de forma independiente qué modelo y ajuste se ejecutaron, el tiempo ni el coste. Los resultados se limitan a estas tareas.</p>
+          </details>
+        </div>
+      </article>
+      <article>
+        <div><div class="over">Regresión · Otro estudio</div><h2>¿Por qué el laboratorio se corrige de otra forma?</h2></div>
+        <div>
+          <p>Las siete configuraciones con al menos 22 aciertos en Reto resolvieron ocho problemas nuevos. Debían elegir el menor número de escenarios capaz de detectar seis fallos conocidos por problema y predecir el resultado correcto de cada escenario.</p>
+          <p>En el ejemplo SQL, comparamos la suma de la consulta correcta con la de cada variante defectuosa. Si la predicción es correcta y la variante da otra suma, la prueba detecta ese fallo. Hay 15 tríos distintos que detectan los seis fallos.</p>
+          <p>Las 56 propuestas de la primera vuelta cumplieron todas las condiciones. Hubo 14 por área en SQL, Python, automatización y negocio. Al fijar como clave la primera combinación mínima por orden de los números de escenario, habrían pasado 34 y habríamos descartado 22 válidas. Según qué combinación se fije como clave, se habrían descartado entre 16 y 46.</p>
+          <a class="link" href="#laboratorio">Probar el caso SQL →</a>
+        </div>
+      </article>
+      <details><summary>Reproducir los resultados con Python</summary>
+        <p>Desde la carpeta del proyecto, con Python 3.12, ejecuta cada línea por separado. La primera recalcula Reto, la segunda corrige Regresión y la última ejecuta las pruebas. Se usan las entregas guardadas sin volver a consultar a los modelos.</p>
+        <pre>python matriz.py
+python regresion.py
+python -m unittest -q</pre>
+      </details>
+    </div>
+  </section>
+</main>
+<dialog id="question" aria-labelledby="caseTitle">
+  <form method="dialog"><button class="remove" aria-label="Cerrar">×</button></form>
+  <div class="over" id="caseId"></div><h2 id="caseTitle"></h2>
+  <p id="caseModel"></p>
+  <p id="questionIntro"></p><div id="comparison"></div>
+  <details><summary>Enunciado original</summary><pre id="prompt"></pre></details>
+</dialog>
+
+</body>
+</html>

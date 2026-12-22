@@ -1,0 +1,158 @@
+{
+  "formato": "inference-lab/estudio-1",
+  "general": {
+    "formato": "inference-lab/reto-2",
+    "version": "9d8a74ea29bb64eec8fe4befcf17cf515d2e3fd9a439d742998efb7d8c400cc6",
+    "corrector": "exacto-2",
+    "series": [
+      {
+        "proveedor": "OpenAI",
+        "modelo": "GPT-6.2 Sol",
+        "esfuerzo": "Bajo",
+        "canal": "Codex",
+        "fecha": "2026-12-17",
+        "archivo": "sol_bajo",
+        "entregas": [
+          "{\"X01\": [87, 5, 31], \"X02\": [75, 14, 19], \"X03\": [4, 122, 1, 3, 4], \"X04\": [\"FC\", \"HB\", \"JIEDG\", \"ALK\"], \"X05\": [4, 5, 5, 14], \"X06\": [77, \"ABDFEGC\", 2], \"X07\": [612, 212, 48], \"X08\": [1642, 527, 58], \"X09\": [90, 152, 5, 15, 29], \"X10\": [2, 4, 5, 6, 8, 12, 13, 14, 15], \"X11\": [3, \"ABF\", \"DEH\", \"CIK\"], \"X12\": [91, \"334242\", 1], \"Y01\": [40, 7, 8], \"Y02\": [65, 5, 6], \"Y03\": [3, 130, 4, 1, 2], \"Y04\": [\"LKE\", \"HGC\", \"IDBJ\", \"AF\"], \"Y05\": [3, 3, 3, 10], \"Y06\": [94, \"AGBDFEC\", 2], \"Y07\": [476, 160, 48], \"Y08\": [1389, 506, 41], \"Y09\": [127, 162, 21, 19, 26], \"Y10\": [1, 3, 4, 6, 8, 9, 11, 12, 14], \"Y11\": [4, \"ADJ\", \"CGH\", \"BEK\"], \"Y12\": [87, \"352413\", 1]}"
+        ],
+        "vuelta": 1,
+        "formularios": {
+          "X": "recibido",
+          "Y": "recibido"
+        },
+        "medidas": {
+          "duracion_ms": null,
+          "tokens_entrada": null,
+          "tokens_salida": null,
+          "coste_usd": null
+        }
+      },
+      {
+        "proveedor": "OpenAI",
+        "modelo": "GPT-6.2 Sol",
+        "esfuerzo": "Medio",
+        "canal": "Codex",
+        "fecha": "2026-12-17",
+        "archivo": "sol_medio",
+        "entregas": [
+          "{\"X01\": [87, 5, 31], \"X02\": [75, 14, 19], \"X03\": [4, 122, 3, 1, 4], \"X04\": [\"FC\", \"HB\", \"JIEDG\", \"ALK\"], \"X05\": [4, 5, 5, 14], \"X06\": [77, \"ABDFEGC\", 2], \"X07\": [692, 212, 48], \"X08\": [1642, 527, 58], \"X09\": [90, 152, 5, 15, 29], \"X10\": [2, 4, 5, 6, 8, 12, 13, 14, 15], \"X11\": [3, \"ABF\", \"DEH\", \"CIK\"], \"X12\": [90, \"334242\", 1], \"Y01\": [66, 4, 35], \"Y02\": [65, 18, 23], \"Y03\": [2, 130, 4, 1, 2], \"Y04\": [\"LKE\", \"HGC\", \"IDBJ\", \"AF\"], \"Y05\": [3, 3, 3, 10], \"Y06\": [94, \"AGBDFEC\", 2], \"Y07\": [476, 160, 48], \"Y08\": [1389, 506, 41], \"Y09\": [127, 162, 21, 19, 26], \"Y10\": [1, 3, 4, 6, 8, 9, 11, 12, 14], \"Y11\": [4, \"ADJ\", \"CGH\", \"BEK\"], \"Y12\": [87, \"352413\", 1]}"
+        ],
+        "vuelta": 1,
+        "formularios": {
+          "X": "recibido",
+          "Y": "recibido"
+        },
+        "medidas": {
+          "duracion_ms": null,
+          "tokens_entrada": null,
+          "tokens_salida": null,
+          "coste_usd": null
+        }
+      }
+    ],
+    "sha256": "b623ab819d00a6831d9b52bf6046f775d7e3f3aff97d2f353dfddc0ee1aa4a90"
+  },
+  "pedidos": {
+    "protocolo": "piloto-30",
+    "corrector": "pedidos-1",
+    "version": "7ee457eb77e351da514bce29bce5fa7288e9dc0e3f9fcc508577903df6e3e6c4",
+    "series": [
+      {
+        "proveedor": "OpenAI",
+        "modelo": "GPT-6 Luna",
+        "esfuerzo": "Alto",
+        "canal": "Codex",
+        "fecha": "2026-12-17",
+        "archivo": "piloto-A",
+        "vuelta": 1,
+        "formularios": {
+          "O": "recibido"
+        },
+        "medidas": {
+          "duracion_ms": null,
+          "tokens_entrada": null,
+          "tokens_salida": null,
+          "coste_usd": null
+        },
+        "entregas": [
+          "{\"O01\": [\"R17\", 4, 1200, \"aceptar\"], \"O02\": [\"R17\", 3, 1200, \"aceptar\"], \"O03\": [\"R17\", 4, null, \"revisar\"], \"O04\": [\"M20\", 6, 835, \"aceptar\"], \"O05\": [\"H12\", 2, null, \"revisar\"], \"O06\": [\"C30\", 5, 900, \"revisar\"], \"O07\": [\"T40\", 12, 305, \"aceptar\"], \"O08\": [\"F21\", 2, 1100, \"aceptar\"], \"O09\": [\"B03\", 8, 500, \"revisar\"], \"O10\": [\"G02\", 3, 600, \"revisar\"], \"O11\": [\"L09\", 1, 85, \"aceptar\"], \"O12\": [\"V15\", 10, 700, \"aceptar\"], \"O13\": [\"N41\", 3, 2000, \"aceptar\"], \"O14\": [\"D10\", 7, 200, \"aceptar\"], \"O15\": [\"W18\", null, 400, \"revisar\"], \"O16\": [null, 2, 1400, \"revisar\"], \"O17\": [\"J05\", 8, null, \"revisar\"], \"O18\": [\"K90\", 6, 725, \"aceptar\"]}"
+        ]
+      },
+      {
+        "proveedor": "OpenAI",
+        "modelo": "GPT-6.2 Sol",
+        "esfuerzo": "Medio",
+        "canal": "Codex",
+        "fecha": "2026-12-17",
+        "archivo": "piloto-B",
+        "vuelta": 1,
+        "formularios": {
+          "O": "recibido"
+        },
+        "medidas": {
+          "duracion_ms": null,
+          "tokens_entrada": null,
+          "tokens_salida": null,
+          "coste_usd": null
+        },
+        "entregas": [
+          "{\"O01\": [\"R17\", 4, 1200, \"aceptar\"], \"O02\": [\"R17\", 3, 1200, \"aceptar\"], \"O03\": [\"R17\", 4, null, \"revisar\"], \"O04\": [\"M20\", 6, 835, \"aceptar\"], \"O05\": [\"H12\", 2, null, \"revisar\"], \"O06\": [\"C30\", 5, 900, \"revisar\"], \"O07\": [\"T40\", 12, 305, \"aceptar\"], \"O08\": [\"F21\", 2, 1100, \"aceptar\"], \"O09\": [\"B03\", 8, 500, \"revisar\"], \"O10\": [\"G02\", 3, 600, \"revisar\"], \"O11\": [\"L09\", 1, 85, \"aceptar\"], \"O12\": [\"V15\", 10, 700, \"aceptar\"], \"O13\": [\"N41\", 3, 2000, \"aceptar\"], \"O14\": [\"D10\", 7, 200, \"aceptar\"], \"O15\": [\"W18\", null, 400, \"revisar\"], \"O16\": [null, 2, 1400, \"revisar\"], \"O17\": [\"J05\", 8, null, \"revisar\"], \"O18\": [\"K90\", 6, 725, \"aceptar\"]}"
+        ]
+      }
+    ]
+  },
+  "sql": {
+    "protocolo": "regresion-pq",
+    "corrector": "cobertura-1",
+    "version": "02103fbcc366df9ba86cf905ee6b886996281dd13c7e1af8bd3a72a6cb3fc4ea",
+    "series": [
+      {
+        "proveedor": "OpenAI",
+        "modelo": "GPT-6.2 Sol",
+        "esfuerzo": "Alto",
+        "canal": "Codex",
+        "fecha": "2026-12-17",
+        "archivo": "sol_alto_01",
+        "vuelta": 1,
+        "formularios": {
+          "P": "recibido",
+          "Q": "recibido"
+        },
+        "medidas": {
+          "duracion_ms": null,
+          "tokens_entrada": null,
+          "tokens_salida": null,
+          "coste_usd": null
+        },
+        "entregas": [
+          "{\"P02\": [[1, 7], [2, 9], [5, 3]]}",
+          "{\"Q04\": [[1, 1], [6, 1], [8, 1]]}"
+        ]
+      },
+      {
+        "proveedor": "OpenAI",
+        "modelo": "GPT-6.2 Sol",
+        "esfuerzo": "Medio",
+        "canal": "Codex",
+        "fecha": "2026-12-17",
+        "archivo": "sol_medio_01",
+        "vuelta": 1,
+        "formularios": {
+          "P": "recibido",
+          "Q": "recibido"
+        },
+        "medidas": {
+          "duracion_ms": null,
+          "tokens_entrada": null,
+          "tokens_salida": null,
+          "coste_usd": null
+        },
+        "entregas": [
+          "{\"P02\": [[2, 9], [4, 9], [6, 0]]}",
+          "{\"Q04\": [[1, 1], [6, 1], [8, 1]]}"
+        ]
+      }
+    ]
+  },
+  "sha256": "5f5b32affd779548b7347408abb13fd63ade73063242d92beb068cdd1b668454"
+}

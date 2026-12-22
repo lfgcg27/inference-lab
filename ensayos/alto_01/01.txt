@@ -1,0 +1,56 @@
+Resuelve los 12 casos de forma independiente, sin herramientas ni búsquedas. Devuelve solo un objeto JSON con los 12 identificadores como claves únicas. Cada respuesta es un entero, texto, null o lista JSON según el enunciado. Usa números enteros sin comillas ni unidades, textos entre comillas dobles y listas con corchetes. Respeta el orden, los signos, las mayúsculas y los acentos. Sin explicaciones ni Markdown. Usa Python 3.12 y SQLite como referencia.
+
+F01_01
+Elige 6 números distintos del 1 al 18 que sumen 57, tres impares. Una relación es un par no ordenado de elegidos distintos cuya suma también se eligió. Devuelve [máximo de relaciones, número de selecciones con ese máximo, número de selecciones sin relaciones].
+
+F01_02
+SQLite. Devuelve el valor.
+WITH t(id,importe) AS (VALUES (1,5),(2,8),(3,2),(4,7)), b(id) AS (VALUES (1),(NULL)) SELECT COUNT(*) FROM t WHERE id NOT IN (SELECT id FROM b)
+
+F01_03
+Python 3.12. Devuelve en JSON el valor de f().
+def f():
+    m = [[2, 1], [3, 0], [1, 4]]
+    colas = [iter(fila) for fila in m]
+    vista = m[:]
+    for i in range(5):
+        j = (i + 1) % 3
+        x = next(colas[j], -1)
+        m[i % 3].append(x + i)
+        if i % 2:
+            m[j] = m[j][1:] + [i]
+        else:
+            vista[j].reverse()
+    return [*map(sum, m), *map(sum, vista), *map(sum, colas)]
+
+F01_04
+Lee los símbolos de «pqr+*sq++*r+*». Una letra se añade al final de la cola. Con «+», duplica la primera letra al final y quita la original del frente. Con «*», si hay al menos dos letras, quita la primera y duplica la última al final. Cada duplicación añade una sola letra. Devuelve la cola como texto JSON.
+
+F01_05
+Pedidos pendientes [id, importe, piezas]: [R,38,5], [S,24,3], [T,31,4], [U,27,4]. Hay 7 cajas y 8 piezas disponibles. Cada pedido se sirve completo y usa una caja por pieza salvo S, que usa 2 cajas. Elige el subconjunto factible de mayor importe. Si hay empate, prefiere menos cajas. Devuelve una lista con los identificadores elegidos en orden alfabético.
+
+F01_06
+Cinco encargos indivisibles consumen (horas de diseño, horas de taller) y dejan margen: A(3,5;23), B(5,2;26), C(4,4;24), D(2,3;15), E(6,1;25). Con 12 horas de diseño y 10 de taller, ¿qué margen total máximo puede obtenerse aceptando cada encargo como mucho una vez?
+
+F01_07
+Elige un subconjunto de lotes A a F para maximizar el valor. Cada lote se usa como máximo una vez. Pares (peso, valor) en orden A,B,C,D,E,F: (2,8),(3,12),(4,15),(5,23),(6,26),(7,32). D requiere A. B y F son incompatibles. Peso total máximo 12. Devuelve el valor máximo.
+
+F01_08
+SQLite. Devuelve el valor.
+WITH t(k,ts,v) AS (VALUES (1,2,8),(1,4,2),(1,5,7),(2,1,6),(2,6,9),(3,7,3)) SELECT SUM(v) FROM t a WHERE ts=(SELECT MAX(ts) FROM t b WHERE b.k=a.k AND b.ts<=4)
+
+F01_09
+Python 3.12. Devuelve en JSON el valor de f().
+def f():
+    valores = [0, None, False, "", 3, 7]
+    return [len(list(filter(None, valores))), sum(x is not None for x in valores),
+            valores.count(0)]
+
+F01_10
+Procesa [2, 2, 4, 1, 1, 3, 4, 8] con una pila vacía. Apila cada número y, mientras los dos de arriba sean iguales, reemplázalos por su suma. Devuelve la pila de abajo arriba como lista JSON.
+
+F01_11
+Orden C40: 6 cajas de 8 pomos y 4 pomos sueltos. El proveedor entregó 5 cajas completas y los 4 sueltos. Se aceptó después una ampliación de 3 pomos sueltos sin entregar. ¿Cuántos pomos quedan por entregar?
+
+F01_12
+Hay que dotar seis bloques horarios consecutivos con al menos 2, 3, 4, 3, 2 y 2 personas. Se contrata por turnos de exactamente tres bloques seguidos dentro de esos seis, sin límite de personas por inicio. Los cuatro posibles inicios cuestan 13, 9, 11 y 14 por persona. ¿Cuál es el menor coste?

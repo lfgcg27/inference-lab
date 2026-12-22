@@ -1,0 +1,19 @@
+{
+  "version": "eecf3038626ea298594112eb35ce9a50e56e29c78aa13779a21568aab8972916",
+  "modelo_solicitado": "gpt-6.2-sol",
+  "esfuerzo": "medium",
+  "modelo_verificado": null,
+  "fecha": "2026-12-17",
+  "repeticion": 1,
+  "canal": "Codex",
+  "rol": "default",
+  "esfuerzo_verificado": null,
+  "consumo": null,
+  "coste": null,
+  "latencia": null,
+  "entrega": "Una lectura del formulario de texto por sesión. Instrucciones idénticas. Sin herramientas de resolución solicitadas.",
+  "orden_solicitud": {
+    "01": 1,
+    "02": 4
+  }
+}
