@@ -14,6 +14,14 @@ Inference Lab permite comparar qué acierta cada modelo, qué deja sin responder
 - **Revisión de pedidos.** En 18 mensajes ficticios, aceptar cada mensaje cuyos tres campos había rellenado Sol habría confirmado tres pedidos por error. La reserva condicionada a existencias permite ver por qué. [Probar el caso de pedidos](parse-or-pause.html)
 - **Diseño de pruebas de regresión.** En ocho ejercicios de SQL, Python, automatización y negocio, las 56 propuestas iniciales eran óptimas. Aceptar solo la primera combinación mínima por orden numérico habría descartado 22 de 56. En los dos ejercicios SQL habría descartado 4 de 14. [Probar el ejemplo de facturación](explorar.html#laboratorio)
 
+## Inventario y confianza / Inventory and confidence
+
+Dos respuestas afirman estar un 100 % seguras. Una necesita cuatro unidades de inventario que nunca entraron. El caso muestra cómo verificar el balance y por qué pasar ese control no basta para certificar la respuesta.
+
+Two answers claim 100% confidence. One requires four units that never came in. The case shows how to verify the stock balance and why passing it does not establish a correct answer.
+
+[Caso en español](https://lfgcg27.github.io/lab/lab-1.html) · [Case study in English](https://lfgcg27.github.io/lab/lab-1-en.html)
+
 ## Tres comparaciones con datos guardados
 
 Abre [Crea tu estudio](comparar.html), elige una pareja y pulsa **Generar informe**. En el menú del estudio, abre **Pedidos** o **Laboratorio SQL**. No necesitas cuenta, conexión ni pegar respuestas.
