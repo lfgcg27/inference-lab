@@ -1,6 +1,6 @@
 # Inference Lab
 
-[Abrir la demo](https://lfgcg27.github.io/lab/) · [Recorrido en 90 segundos](https://lfgcg27.github.io/lab/index.html#ejemplo) · [Portfolio](https://lfgcg27.github.io/)
+[English walkthrough](https://lfgcg27.github.io/lab/en.html#ejemplo) · [Abrir la demo](https://lfgcg27.github.io/lab/) · [Recorrido en 90 segundos](https://lfgcg27.github.io/lab/index.html#ejemplo) · [Portfolio](https://lfgcg27.github.io/)
 
 ## Evaluación reproducible de respuestas de IA
 
@@ -32,7 +32,7 @@ Con Python 3.12, ejecuta `python -B -m unittest test_archivo_avanzado` para comp
 
 **Two model settings scored 22/24. Would they make the same mistakes?**
 
-Inference Lab lets you inspect individual answers, compare reasoning effort and test when an automated decision needs human review. The examples use synthetic tasks in Spanish. The interface is in Spanish too.
+Inference Lab lets you inspect individual answers, compare reasoning effort and test when an automated decision needs human review. The examples use synthetic tasks in Spanish. The [guided walkthrough](https://lfgcg27.github.io/lab/en.html#ejemplo) and [order exercise](https://lfgcg27.github.io/lab/parse-or-pause-en.html) are available in English. The study builder and detailed reports use Spanish.
 
 ## A 90-second walkthrough
 
