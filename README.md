@@ -22,6 +22,14 @@ Two answers claim 100% confidence. One requires four units that never came in. T
 
 [Caso en español](https://lfgcg27.github.io/lab/lab-1.html) · [Case study in English](https://lfgcg27.github.io/lab/lab-1-en.html)
 
+## Tres minutos de margen / Three minutes to spare
+
+Una imprenta puede terminar un pedido más justo a tiempo. Compara los planes de dos modelos en doce jornadas simuladas. Prueba la comprobación que recupera el pedido y observa cómo cambia la conclusión al usar la única repetición disponible.
+
+A print shop can finish one more job just in time. Compare two models’ schedules across twelve simulated days. Try the check that recovers the missed job and see how the conclusion changes when you use the one available repeat.
+
+[Caso en español](https://lfgcg27.github.io/lab/lab-4.html) · [Case study in English](https://lfgcg27.github.io/lab/lab-4-en.html)
+
 ## Tres comparaciones con datos guardados
 
 Abre [Crea tu estudio](comparar.html), elige una pareja y pulsa **Generar informe**. En el menú del estudio, abre **Pedidos** o **Laboratorio SQL**. No necesitas cuenta, conexión ni pegar respuestas.
